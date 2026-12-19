@@ -45,6 +45,25 @@ test.describe('교재 상세 (후순위 화면)', () => {
     await expect(page).toHaveURL(/\/\?type=pass$/)
   })
 
+  test('불러오는 동안 레이아웃이 밀리지 않는다(CLS)', async ({ page }) => {
+    await mockSupabase(page, { delayMs: 300 })
+    await page.goto('/textbooks/29')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('2026 Hidden Kice 시즌7')
+
+    const shift = await page.evaluate(
+      () =>
+        new Promise<number>((resolve) => {
+          new PerformanceObserver((list) => {
+            const entries = list.getEntries() as (PerformanceEntry & { value: number })[]
+            resolve(entries.reduce((sum, entry) => sum + entry.value, 0))
+          }).observe({ type: 'layout-shift', buffered: true })
+          setTimeout(() => resolve(0), 500)
+        }),
+    )
+    // 좋음 기준 0.1 미만
+    expect(shift).toBeLessThan(0.1)
+  })
+
   for (const path of ['/textbooks/999', '/textbooks/abc']) {
     test(`없는 교재 ${path}: 안내 후 스토어로`, async ({ page }) => {
       await mockSupabase(page)

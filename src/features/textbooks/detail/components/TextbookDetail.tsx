@@ -7,6 +7,7 @@ import StatusMessage from '@/shared/ui/StatusMessage'
 
 import { useTextbook } from '../hooks/useTextbook'
 import { parseTextbookId } from '../lib/textbookId'
+import TextbookDetailSkeleton from './TextbookDetailSkeleton'
 import TextbookDetailView from './TextbookDetailView'
 
 const DetailShell = ({ children }: { children: ReactNode }) => (
@@ -46,24 +47,7 @@ const TextbookDetail = () => {
     )
   }
 
-  if (isPending) {
-    return (
-      <DetailShell>
-        <div
-          aria-busy="true"
-          className="grid gap-10 motion-safe:animate-pulse lg:grid-cols-2 lg:gap-18"
-        >
-          <div className="aspect-detail-cover rounded-md bg-line" />
-          <div className="space-y-4 pt-2">
-            <div className="h-6 w-12 rounded-sm bg-line" />
-            <div className="h-10 w-3/4 rounded-sm bg-line" />
-            <div className="h-6 w-1/2 rounded-sm bg-line" />
-            <div className="h-9 w-1/3 rounded-sm bg-line" />
-          </div>
-        </div>
-      </DetailShell>
-    )
-  }
+  if (isPending) return <TextbookDetailSkeleton />
 
   return <TextbookDetailView textbook={data} />
 }
