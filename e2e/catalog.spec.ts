@@ -148,6 +148,34 @@ test.describe('스토어 목록', () => {
     )
   })
 
+  test('백그라운드 재조회가 실패해도 보고 있던 목록은 유지한다', async ({ page }) => {
+    await page.clock.install()
+    const { failNext, requests } = await mockSupabase(page)
+    await page.goto('/')
+    await expect(cards(page)).toHaveCount(12)
+
+    // 상세에 다녀오는 사이 캐시가 오래됨(staleTime 60초) → 돌아오면 재조회, 그 재조회가 모두 실패
+    await cards(page).first().getByRole('link').click()
+    await expect(page.getByRole('heading', { level: 1, name: /Hidden Kice/ })).toBeVisible()
+    const before = requests.length
+    failNext(10)
+    await page.clock.fastForward(61_000)
+    await page.goBack()
+    await expect(page).toHaveURL(/\/$/)
+
+    // 재조회 1번 + 재시도 1번이 모두 실패할 때까지 시계를 돌린다
+    await expect
+      .poll(async () => {
+        await page.clock.runFor(1_000)
+        return requests.length - before
+      })
+      .toBe(2)
+    await page.clock.runFor(1_000)
+
+    await expect(cards(page)).toHaveCount(12)
+    await expect(catalog(page).getByRole('alert')).toHaveCount(0)
+  })
+
   test('조회 실패: 오류 안내 후 다시 시도하면 복구', async ({ page }) => {
     // retry 1회까지 실패시켜 오류 화면을 띄운다
     await mockSupabase(page, { failTimes: 2 })

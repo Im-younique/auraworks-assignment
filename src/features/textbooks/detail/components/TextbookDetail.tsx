@@ -33,7 +33,8 @@ const TextbookDetail = () => {
     )
   }
 
-  if (isError) {
+  // 보여 줄 데이터가 없을 때만 오류 화면(백그라운드 재조회 실패는 무시)
+  if (isError && data === undefined) {
     return (
       <DetailShell>
         <StatusMessage

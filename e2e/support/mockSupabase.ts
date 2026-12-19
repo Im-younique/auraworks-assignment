@@ -128,5 +128,11 @@ export const mockSupabase = async (page: Page, options: MockOptions = {}) => {
     })
   })
 
-  return { requests }
+  return {
+    requests,
+    // 이후 요청 N번을 500으로 실패시킨다(백그라운드 재조회 실패 확인용)
+    failNext: (times: number) => {
+      remainingFailures = times
+    },
+  }
 }

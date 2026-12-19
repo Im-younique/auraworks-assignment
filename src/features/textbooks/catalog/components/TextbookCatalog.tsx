@@ -42,7 +42,8 @@ const TextbookCatalog = () => {
   const renderContent = () => {
     if (isPending) return <TextbookGridSkeleton />
 
-    if (isError) {
+    // 보여 줄 데이터가 없을 때만 오류 화면. 백그라운드 재조회가 실패해도 보던 목록은 그대로 둔다.
+    if (isError && !data) {
       return (
         <StatusMessage
           isAlert
