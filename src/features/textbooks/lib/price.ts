@@ -8,11 +8,12 @@ export const getDiscountRate = (price: number, salePrice: number | null) => {
   return Math.round(((price - salePrice) * 100) / price)
 }
 
-// 할인율이 반올림해 0%면 할인 표시를 하지 않는다.
+// 할인율이 반올림해 0%면 할인 "표시"(정가 취소선·할인율)만 하지 않는다. 금액은 그래도 판매가.
 export const getPriceDisplay = (price: number, salePrice: number | null) => {
   const discountRate = getDiscountRate(price, salePrice)
   if (discountRate === 0 || salePrice === null) {
-    return { hasDiscount: false, finalPrice: price, originalPrice: price, discountRate: 0 } as const
+    const finalPrice = salePrice !== null && salePrice < price ? salePrice : price
+    return { hasDiscount: false, finalPrice, originalPrice: price, discountRate: 0 } as const
   }
   return { hasDiscount: true, finalPrice: salePrice, originalPrice: price, discountRate } as const
 }

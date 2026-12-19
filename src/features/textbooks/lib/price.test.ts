@@ -31,7 +31,7 @@ describe('getPriceDisplay', () => {
     expect(getPriceDisplay(40000, null)).toMatchObject({ hasDiscount: false, finalPrice: 40000 })
   })
 
-  it('반올림해 0%가 되는 아주 작은 할인은 표시하지 않음', () => {
-    expect(getPriceDisplay(100000, 99900)).toMatchObject({ hasDiscount: false, finalPrice: 100000 })
+  it('반올림해 0%가 되는 아주 작은 할인은 표시하지 않지만, 금액은 판매가', () => {
+    expect(getPriceDisplay(100000, 99800)).toMatchObject({ hasDiscount: false, finalPrice: 99800 })
   })
 })
