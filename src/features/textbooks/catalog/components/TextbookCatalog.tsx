@@ -4,11 +4,11 @@ import { useRef } from 'react'
 
 import { getTotalPages } from '@/shared/lib/pagination'
 import Pagination from '@/shared/ui/Pagination'
+import StatusMessage from '@/shared/ui/StatusMessage'
 
-import { PAGE_SIZE } from '../api/textbooks'
+import { PAGE_SIZE } from '../../api/textbooks'
 import { useCatalogParams } from '../hooks/useCatalogParams'
 import { useTextbooks } from '../hooks/useTextbooks'
-import CatalogMessage from './CatalogMessage'
 import SaleTypeTabs from './SaleTypeTabs'
 import SearchForm from './SearchForm'
 import TextbookCard from './TextbookCard'
@@ -34,7 +34,7 @@ const TextbookCatalog = () => {
 
     if (isError) {
       return (
-        <CatalogMessage
+        <StatusMessage
           isAlert
           title="교재 목록을 불러오지 못했습니다"
           description="잠시 후 다시 시도해 주세요."
@@ -47,7 +47,7 @@ const TextbookCatalog = () => {
     if (data.items.length === 0) {
       if (data.isOutOfRange) {
         return (
-          <CatalogMessage
+          <StatusMessage
             title="없는 페이지입니다"
             actionLabel="첫 페이지로"
             onAction={() => setPage(1)}
@@ -55,7 +55,7 @@ const TextbookCatalog = () => {
         )
       }
       return (
-        <CatalogMessage
+        <StatusMessage
           title={
             query.keyword
               ? `‘${query.keyword}’에 해당하는 교재가 없습니다`

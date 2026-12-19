@@ -1,4 +1,4 @@
-import { isSaleType, type CatalogQuery } from '../types'
+import { isSaleType, type CatalogQuery } from '../../types'
 
 // URL 쿼리 ↔ 목록 조회 조건. URL은 사용자가 고칠 수 있으므로 값을 검사해 안전한 기본값으로 바꾼다.
 export const KEYWORD_MAX_LENGTH = 50
@@ -25,10 +25,4 @@ export const toCatalogSearch = ({ keyword, saleType, page }: CatalogQuery) => {
   if (page > 1) params.set('page', String(page))
   const search = params.toString()
   return search ? `?${search}` : ''
-}
-
-export const parseTextbookId = (value: unknown) => {
-  if (typeof value !== 'string' || !/^\d+$/.test(value)) return null
-  const id = Number(value)
-  return Number.isSafeInteger(id) && id > 0 ? id : null
 }

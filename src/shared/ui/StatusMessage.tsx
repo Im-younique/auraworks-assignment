@@ -1,4 +1,5 @@
-type CatalogMessageProps = {
+// 목록·상세에서 내용 대신 보여 주는 안내(결과 없음·오류·찾을 수 없음)
+type StatusMessageProps = {
   title: string
   description?: string
   actionLabel?: string
@@ -6,13 +7,13 @@ type CatalogMessageProps = {
   isAlert?: boolean
 }
 
-const CatalogMessage = ({
+const StatusMessage = ({
   title,
   description,
   actionLabel,
   onAction,
   isAlert = false,
-}: CatalogMessageProps) => {
+}: StatusMessageProps) => {
   return (
     <div
       role={isAlert ? 'alert' : 'status'}
@@ -33,4 +34,4 @@ const CatalogMessage = ({
   )
 }
 
-export default CatalogMessage
+export default StatusMessage

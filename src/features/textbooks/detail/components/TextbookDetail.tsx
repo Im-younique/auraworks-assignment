@@ -3,9 +3,10 @@
 import { useParams, useRouter } from 'next/navigation'
 import type { ReactNode } from 'react'
 
-import { useTextbook } from '../hooks/useTextbooks'
-import { parseTextbookId } from '../lib/catalogParams'
-import CatalogMessage from './CatalogMessage'
+import StatusMessage from '@/shared/ui/StatusMessage'
+
+import { useTextbook } from '../hooks/useTextbook'
+import { parseTextbookId } from '../lib/textbookId'
 import TextbookDetailView from './TextbookDetailView'
 
 const DetailShell = ({ children }: { children: ReactNode }) => (
@@ -21,7 +22,7 @@ const TextbookDetail = () => {
   if (id === null || data === null) {
     return (
       <DetailShell>
-        <CatalogMessage
+        <StatusMessage
           title="교재를 찾을 수 없습니다"
           description="주소가 바뀌었거나 판매가 끝난 교재입니다."
           actionLabel="스토어로 돌아가기"
@@ -34,7 +35,7 @@ const TextbookDetail = () => {
   if (isError) {
     return (
       <DetailShell>
-        <CatalogMessage
+        <StatusMessage
           isAlert
           title="교재 정보를 불러오지 못했습니다"
           description="잠시 후 다시 시도해 주세요."

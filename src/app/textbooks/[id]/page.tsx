@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 
-import TextbookDetail from '@/features/textbooks/components/TextbookDetail'
+import TextbookDetail from '@/features/textbooks/detail/components/TextbookDetail'
 
 export const metadata: Metadata = {
   title: '교재 상세 | 히든카이스 스토어',
