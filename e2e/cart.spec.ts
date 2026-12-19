@@ -61,4 +61,21 @@ test.describe('장바구니', () => {
     await expect(page).toHaveURL(/\/order$/)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('준비 중인 페이지입니다')
   })
+
+  test('토스트 링크를 눌러 이동한 뒤 다시 담아도 토스트는 저절로 사라진다', async ({ page }) => {
+    await mockSupabase(page)
+    await page.goto('/textbooks/29')
+    const addButton = page.getByRole('button', { name: '장바구니 담기' })
+    const toast = page.getByTestId('toast')
+
+    await addButton.click()
+    await toast.getByRole('link', { name: '장바구니 보기' }).click()
+    await expect(page).toHaveURL(/\/cart$/)
+    await page.goBack()
+
+    await addButton.click()
+    await expect(toast).toBeVisible()
+    await page.mouse.move(0, 0)
+    await expect(toast).toBeHidden({ timeout: 6000 })
+  })
 })
