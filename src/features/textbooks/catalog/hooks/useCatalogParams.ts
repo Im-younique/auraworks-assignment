@@ -11,9 +11,11 @@ export const useCatalogParams = () => {
   const pathname = usePathname()
   const query = parseCatalogParams(searchParams)
 
-  const navigate = (next: CatalogQuery) => {
+  const navigate = (next: CatalogQuery, { replace = false } = {}) => {
+    const href = `${pathname}${toCatalogSearch(next)}`
     // scroll: false — 필터를 바꿀 때 페이지 맨 위(히어로)로 튀지 않게
-    router.push(`${pathname}${toCatalogSearch(next)}`, { scroll: false })
+    if (replace) router.replace(href, { scroll: false })
+    else router.push(href, { scroll: false })
   }
 
   return {
@@ -22,6 +24,8 @@ export const useCatalogParams = () => {
     setKeyword: (keyword: string) => navigate({ ...query, keyword: keyword.trim(), page: 1 }),
     setSaleType: (saleType: CatalogQuery['saleType']) => navigate({ ...query, saleType, page: 1 }),
     setPage: (page: number) => navigate({ ...query, page }),
+    // 잘못된 주소를 고칠 때는 방문 기록을 덮어써 뒤로가기로 다시 오지 않게
+    resetPage: () => navigate({ ...query, page: 1 }, { replace: true }),
     reset: () => navigate({ keyword: '', saleType: null, page: 1 }),
   }
 }

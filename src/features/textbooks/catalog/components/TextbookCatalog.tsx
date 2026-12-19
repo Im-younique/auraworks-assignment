@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 
 import { getTotalPages } from '@/shared/lib/pagination'
 import Pagination from '@/shared/ui/Pagination'
@@ -17,9 +17,19 @@ import TextbookGridSkeleton from './TextbookGridSkeleton'
 
 // 조건은 URL에, 데이터는 TanStack Query 캐시에 있다 — 이 컴포넌트는 둘을 이어 화면 상태만 고른다.
 const TextbookCatalog = () => {
-  const { query, setKeyword, setSaleType, setPage, reset } = useCatalogParams()
+  const { query, setKeyword, setSaleType, setPage, resetPage, reset } = useCatalogParams()
   const { data, isPending, isError, isPlaceholderData, refetch, isRefetching } = useTextbooks(query)
   const sectionRef = useRef<HTMLElement>(null)
+
+  const isOutOfRange = data?.isOutOfRange ?? false
+
+  // 마지막 페이지보다 뒤(URL을 직접 고친 경우 등)는 Supabase가 전체 개수를 주지 않아(416)
+  // "없는 페이지"인지 "결과 없음"인지 알 수 없다 → 1페이지로 바꿔 다시 조회한다.
+  // 이동 후 새 조회를 기다리는 동안(이전 결과를 placeholder로 보여 주는 동안)에는 다시 이동하지 않는다.
+  const shouldResetPage = isOutOfRange && !isPlaceholderData
+  useEffect(() => {
+    if (shouldResetPage) resetPage()
+  }, [shouldResetPage, resetPage])
 
   const totalPages = data ? getTotalPages(data.totalCount, PAGE_SIZE) : 0
   const hasFilter = Boolean(query.keyword || query.saleType)
@@ -44,16 +54,9 @@ const TextbookCatalog = () => {
       )
     }
 
+    if (isOutOfRange) return <TextbookGridSkeleton />
+
     if (data.items.length === 0) {
-      if (data.isOutOfRange) {
-        return (
-          <StatusMessage
-            title="없는 페이지입니다"
-            actionLabel="첫 페이지로"
-            onAction={() => setPage(1)}
-          />
-        )
-      }
       return (
         <StatusMessage
           title={
@@ -102,7 +105,9 @@ const TextbookCatalog = () => {
 
       {/* 결과 개수를 스크린 리더에 알린다(화면에는 시안대로 표시하지 않음) */}
       <p aria-live="polite" className="sr-only">
-        {data && !isPending ? `교재 ${data.totalCount}개, ${query.page}페이지` : ''}
+        {data && !isPending && !isOutOfRange
+          ? `교재 ${data.totalCount}개, ${query.page}페이지`
+          : ''}
       </p>
 
       <div className="mt-9">{renderContent()}</div>

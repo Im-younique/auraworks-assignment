@@ -119,13 +119,31 @@ test.describe('스토어 목록', () => {
     })
   }
 
-  test('없는 페이지: 첫 페이지로 안내', async ({ page }) => {
-    await mockSupabase(page)
-    await page.goto('/?page=99')
-
-    await expect(catalog(page).getByRole('status')).toContainText('없는 페이지입니다')
-    await page.getByRole('button', { name: '첫 페이지로' }).click()
+  // 범위 밖 요청은 Supabase가 전체 개수를 주지 않아(416) 정확한 안내를 할 수 없다 → 1페이지로 보정
+  test('없는 페이지: 1페이지로 바꾸고 방문 기록에 남기지 않는다', async ({ page }) => {
+    const { requests } = await mockSupabase(page)
+    await page.goto('/?type=pass')
     await expect(cards(page)).toHaveCount(12)
+    await page.goto('/?type=pass&page=99')
+
+    await expect(page).toHaveURL(/\/\?type=pass$/)
+    await expect(cards(page)).toHaveCount(12)
+    // 99페이지 요청 1번 → 1페이지 요청 1번(보정이 반복되지 않는다)
+    await page.waitForTimeout(500)
+    const offsets = requests.slice(-2).map((url) => url.searchParams.get('offset'))
+    expect(offsets).toEqual(['1176', '0'])
+    await page.goBack()
+    await expect(page).toHaveURL(/\/\?type=pass$/)
+  })
+
+  test('없는 페이지 + 결과 없는 검색어: 결과 없음 안내', async ({ page }) => {
+    await mockSupabase(page)
+    await page.goto('/?q=zzz&page=3')
+
+    await expect(page).toHaveURL(/\/\?q=zzz$/)
+    await expect(catalog(page).getByRole('status')).toContainText(
+      '‘zzz’에 해당하는 교재가 없습니다',
+    )
   })
 
   test('조회 실패: 오류 안내 후 다시 시도하면 복구', async ({ page }) => {
