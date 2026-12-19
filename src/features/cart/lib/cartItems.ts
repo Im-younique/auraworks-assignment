@@ -25,15 +25,21 @@ export const removeCartItem = (items: CartItem[], textbookId: number) =>
 export const getCartTotal = (items: CartItem[]) =>
   items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0)
 
+const isNonNegativeInteger = (value: unknown): value is number =>
+  Number.isSafeInteger(value) && (value as number) >= 0
+
+// 형태뿐 아니라 화면에 그대로 써도 되는 값인지까지 본다:
+// 가격·수량은 0 이상 정수, 표지는 비었거나 이 사이트의 경로(/images/…)만 — 외부 주소는 next/image가 거부한다.
 const isCartItem = (value: unknown): value is CartItem => {
   if (typeof value !== 'object' || value === null) return false
   const { textbookId, title, coverImageUrl, unitPrice, quantity } = value as Record<string, unknown>
   return (
-    typeof textbookId === 'number' &&
+    isNonNegativeInteger(textbookId) &&
     typeof title === 'string' &&
     typeof coverImageUrl === 'string' &&
-    typeof unitPrice === 'number' &&
-    typeof quantity === 'number'
+    (coverImageUrl === '' || (coverImageUrl.startsWith('/') && !coverImageUrl.startsWith('//'))) &&
+    isNonNegativeInteger(unitPrice) &&
+    isNonNegativeInteger(quantity)
   )
 }
 

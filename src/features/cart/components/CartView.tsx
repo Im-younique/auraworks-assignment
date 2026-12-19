@@ -38,13 +38,15 @@ const CartView = () => {
             {items.map(({ textbookId, title, coverImageUrl, unitPrice, quantity }) => (
               <li key={textbookId} className="flex gap-4 py-5">
                 <div className="relative aspect-cover w-20 shrink-0 overflow-hidden rounded-md border border-line bg-white">
-                  <Image
-                    src={coverImageUrl}
-                    alt=""
-                    fill
-                    sizes="80px"
-                    className="object-contain p-1"
-                  />
+                  {coverImageUrl ? (
+                    <Image
+                      src={coverImageUrl}
+                      alt=""
+                      fill
+                      sizes="80px"
+                      className="object-contain p-1"
+                    />
+                  ) : null}
                 </div>
                 {/* 좁은 화면: [교재명 | 삭제] / [수량 | 금액] 두 줄, 넓은 화면: 한 줄. DOM 순서(=키보드 순서)는 같다 */}
                 <div className="grid min-w-0 flex-1 grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 sm:grid-cols-[1fr_auto_6rem_auto]">

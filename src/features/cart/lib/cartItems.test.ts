@@ -64,4 +64,22 @@ describe('parseCartItems (localStorage 값 검사)', () => {
     ])
     expect(parseCartItems(raw)).toEqual([{ ...book, quantity: 99 }])
   })
+
+  it('저장된 값이 형태는 맞아도 쓸 수 없는 값(음수 가격·외부 이미지 주소·소수 수량)인 항목은 버린다', () => {
+    const valid = {
+      textbookId: 1,
+      title: 'A',
+      coverImageUrl: '/images/a.webp',
+      unitPrice: 1000,
+      quantity: 1,
+    }
+    const raw = JSON.stringify([
+      valid,
+      { ...valid, textbookId: 2, unitPrice: -5000 },
+      { ...valid, textbookId: 3, coverImageUrl: 'https://evil.example.com/x.png' },
+      { ...valid, textbookId: 4, quantity: 1.5 },
+      { ...valid, textbookId: 5, coverImageUrl: '' },
+    ])
+    expect(parseCartItems(raw).map((item) => item.textbookId)).toEqual([1, 5])
+  })
 })
