@@ -7,6 +7,7 @@ import type { ReactNode } from 'react'
 import CartLink from '@/features/cart/components/CartLink'
 import Footer from '@/shared/layout/Footer'
 import Header from '@/shared/layout/Header'
+import Toaster from '@/shared/ui/Toaster'
 
 import Providers from './providers'
 
@@ -35,6 +36,7 @@ const RootLayout = ({ children }: { children: ReactNode }) => {
           <Header cartSlot={<CartLink />} />
           <main>{children}</main>
           <Footer />
+          <Toaster />
         </Providers>
       </body>
     </html>

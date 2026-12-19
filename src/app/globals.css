@@ -10,6 +10,7 @@
 
   /* 색 */
   --color-primary: #7f77dd; /* 로고·활성 메뉴·페이지네이션 */
+  --color-primary-light: #b8b2f2; /* 어두운 배경(토스트) 위 링크 — 대비 8.5:1 */
   --color-accent: #fa622f; /* 할인율 */
   --color-hero-accent: #f2602a; /* 히어로 아이브로·특징·버튼 */
   --color-hero-bg: #0a0a0b;
@@ -43,6 +44,15 @@
   --text-hero-subtitle--line-height: 1;
   --text-badge: 0.5625rem; /* 헤더 아이콘 배지 숫자 9px */
   --tracking-eyebrow: 0.22em; /* 히어로 영문 아이브로 */
+
+  /* 움직임 */
+  --animate-toast-in: toast-in 200ms ease-out;
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
 }
 
 @layer base {

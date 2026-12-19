@@ -69,7 +69,9 @@ test.describe('교재 상세 (후순위 화면)', () => {
       await mockSupabase(page)
       await page.goto(path)
 
-      await expect(page.getByRole('status')).toContainText('교재를 찾을 수 없습니다')
+      await expect(page.getByRole('main').getByRole('status')).toContainText(
+        '교재를 찾을 수 없습니다',
+      )
       await page.getByRole('button', { name: '스토어로 돌아가기' }).click()
       await expect(page).toHaveURL(/\/$/)
     })

@@ -16,10 +16,15 @@ test.describe('장바구니', () => {
 
     await page.getByRole('button', { name: '수량 늘리기' }).click()
     await page.getByRole('button', { name: '장바구니 담기' }).click()
-    await expect(
-      page.getByRole('status').filter({ hasText: '장바구니에 담았습니다' }),
-    ).toBeVisible()
+    // 화면 아래 토스트로 알리고(스크린 리더에도 status로 읽힘) 잠시 후 사라진다
+    const toast = page.getByTestId('toast')
+    await expect(toast).toContainText('장바구니에 담았습니다')
+    await expect(toast.getByRole('link', { name: '장바구니 보기' })).toBeVisible()
+    await expect(page.getByRole('status').filter({ hasText: '장바구니에 담았습니다' })).toHaveCount(
+      1,
+    )
     await expect(cartLink).toHaveAccessibleName('장바구니 담긴 교재 1개')
+    await expect(toast).toBeHidden({ timeout: 6000 })
 
     // 같은 교재를 또 담으면 수량이 더해진다
     await page.getByRole('button', { name: '장바구니 담기' }).click()
