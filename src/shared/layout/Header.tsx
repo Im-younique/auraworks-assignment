@@ -1,14 +1,9 @@
 import Link from 'next/link'
+import { Suspense } from 'react'
 
 import { BellIcon, CartIcon, UserIcon } from '@/shared/ui/icons'
 
-// 시안에 보이는 메뉴. 스토어만 실제 페이지가 있고 나머지는 이동할 화면이 없어 모양만 둔다.
-const NAV_ITEMS = [
-  { label: '스토어', href: '/' },
-  { label: 'AI OMR WORK', href: null },
-  { label: '챌린지', href: null },
-  { label: '히든카이스 소개', href: null },
-] as const
+import HeaderNav, { HeaderNavFallback } from './HeaderNav'
 
 // 화면 밖 기능(장바구니·알림·마이페이지)은 과제 범위가 아니라 버튼 모양만 둔다. 배지 숫자는 시안 값.
 const UTILITY_ITEMS = [
@@ -26,23 +21,9 @@ const Header = () => {
         </Link>
 
         <nav aria-label="주 메뉴" className="ml-6 hidden md:block lg:ml-19">
-          <ul className="flex items-center gap-8">
-            {NAV_ITEMS.map(({ label, href }) => (
-              <li key={label}>
-                {href ? (
-                  <Link
-                    href={href}
-                    aria-current="true"
-                    className="text-lg font-medium text-primary"
-                  >
-                    {label}
-                  </Link>
-                ) : (
-                  <span className="cursor-default text-lg font-medium text-muted">{label}</span>
-                )}
-              </li>
-            ))}
-          </ul>
+          <Suspense fallback={<HeaderNavFallback />}>
+            <HeaderNav />
+          </Suspense>
         </nav>
 
         <ul className="ml-auto flex items-center gap-7">
