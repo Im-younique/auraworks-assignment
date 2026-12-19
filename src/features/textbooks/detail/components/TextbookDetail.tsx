@@ -8,13 +8,17 @@ import StatusMessage from '@/shared/ui/StatusMessage'
 import { useTextbook } from '../hooks/useTextbook'
 import { parseTextbookId } from '../lib/textbookId'
 import TextbookDetailSkeleton from './TextbookDetailSkeleton'
-import TextbookDetailView from './TextbookDetailView'
+import TextbookDetailView, { type AddToCartSlot } from './TextbookDetailView'
 
 const DetailShell = ({ children }: { children: ReactNode }) => (
   <div className="mx-auto max-w-content px-5 pt-10 md:px-10 xl:px-0">{children}</div>
 )
 
-const TextbookDetail = () => {
+type TextbookDetailProps = {
+  renderAddToCart?: AddToCartSlot
+}
+
+const TextbookDetail = ({ renderAddToCart }: TextbookDetailProps) => {
   const params = useParams<{ id: string }>()
   const router = useRouter()
   const id = parseTextbookId(params.id)
@@ -50,7 +54,7 @@ const TextbookDetail = () => {
 
   if (isPending) return <TextbookDetailSkeleton />
 
-  return <TextbookDetailView textbook={data} />
+  return <TextbookDetailView textbook={data} renderAddToCart={renderAddToCart} />
 }
 
 export default TextbookDetail

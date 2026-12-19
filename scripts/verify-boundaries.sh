@@ -19,6 +19,12 @@ check block src/shared/ui/__case.ts "import '../../features/textbooks/types'"
 check block src/shared/ui/__case.ts "import '@/app/providers'"
 # 기능끼리 서로 import하지 않는다
 check block src/features/banner/components/__case.ts "import '@/features/textbooks/types'"
+# 장바구니(cart)와 다른 기능도 서로 모른다 — 둘을 잇는 일은 app(라우트)이 한다
+check block src/features/cart/components/__case.ts "import '@/features/textbooks/types'"
+check block src/features/cart/components/__case.ts "import '../../textbooks/types'"
+check block src/features/textbooks/detail/components/__case.ts "import '@/features/cart/hooks/useCart'"
+check block src/features/cart/lib/__case.ts "import '@supabase/supabase-js'"
+check block src/shared/layout/__case.ts "import '@/features/cart/components/CartLink'"
 # textbooks의 catalog·detail은 서로 import하지 않고, 루트는 둘에 의존하지 않는다
 check block src/features/textbooks/catalog/components/__case.ts "import '../../detail/lib/quantity'"
 check block src/features/textbooks/catalog/components/__case.ts "import '@/features/textbooks/detail/hooks/useTextbook'"
@@ -35,6 +41,8 @@ check allow src/features/textbooks/catalog/components/__case.ts "import '../../l
 check allow src/features/textbooks/detail/components/__case.ts "import '@/shared/ui/StatusMessage'"
 check allow src/shared/lib/supabase/__case.ts "import '@supabase/supabase-js'"
 check allow src/app/__case.ts "import '@/features/textbooks/catalog/components/TextbookCatalog'"
+check allow src/app/__case.ts "import '@/features/cart/components/CartLink'"
+check allow src/features/cart/components/__case.ts "import '@/shared/ui/QuantityStepper'"
 
 echo "import 경계 규칙: 통과 $pass, 실패 $fail"
 [ "$fail" -eq 0 ]

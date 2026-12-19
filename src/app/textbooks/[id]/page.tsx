@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 
-import TextbookDetail from '@/features/textbooks/detail/components/TextbookDetail'
 import TextbookDetailSkeleton from '@/features/textbooks/detail/components/TextbookDetailSkeleton'
+
+import TextbookDetailWithCart from './TextbookDetailWithCart'
 
 export const metadata: Metadata = {
   title: '교재 상세 | 히든카이스 스토어',
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 const TextbookDetailPage = () => {
   return (
     <Suspense fallback={<TextbookDetailSkeleton />}>
-      <TextbookDetail />
+      <TextbookDetailWithCart />
     </Suspense>
   )
 }

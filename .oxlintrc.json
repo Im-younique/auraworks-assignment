@@ -138,6 +138,42 @@
                 "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
               },
               {
+                "group": ["@/features/cart/*", "@/features/cart/**", "**/features/cart/**"],
+                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+              },
+              {
+                "group": ["@/app/*", "@/app/**"],
+                "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
+              },
+              {
+                "group": ["@supabase/*"],
+                "message": "Supabase SDK는 shared/lib/supabase에서만 쓴다."
+              },
+              {
+                "group": ["@/shared/lib/supabase/*", "**/lib/supabase/*"],
+                "message": "Supabase 조회는 features/<기능>/api/에서만 한다."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/cart/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/features/textbooks/*", "@/features/textbooks/**", "**/textbooks/**"],
+                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+              },
+              {
+                "group": ["@/features/banner/*", "@/features/banner/**", "**/banner/**"],
+                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+              },
+              {
                 "group": ["@/app/*", "@/app/**"],
                 "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
               },
@@ -163,6 +199,10 @@
             "patterns": [
               {
                 "group": ["@/features/banner/*", "@/features/banner/**", "**/banner/**"],
+                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+              },
+              {
+                "group": ["@/features/cart/*", "@/features/cart/**", "**/features/cart/**"],
                 "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
               },
               {
@@ -203,6 +243,10 @@
                 "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
               },
               {
+                "group": ["@/features/cart/*", "@/features/cart/**", "**/features/cart/**"],
+                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+              },
+              {
                 "group": ["@/app/*", "@/app/**"],
                 "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
               },
@@ -236,6 +280,10 @@
                 "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
               },
               {
+                "group": ["@/features/cart/*", "@/features/cart/**", "**/features/cart/**"],
+                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+              },
+              {
                 "group": ["@/app/*", "@/app/**"],
                 "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
               },
@@ -265,6 +313,10 @@
             "patterns": [
               {
                 "group": ["@/features/banner/*", "@/features/banner/**", "**/banner/**"],
+                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+              },
+              {
+                "group": ["@/features/cart/*", "@/features/cart/**", "**/features/cart/**"],
                 "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
               },
               {

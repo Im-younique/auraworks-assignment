@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 
 import { formatPrice } from '@/shared/lib/formatPrice'
 import QuantityStepper from '@/shared/ui/QuantityStepper'
@@ -10,8 +10,17 @@ import QuantityStepper from '@/shared/ui/QuantityStepper'
 import { getPriceDisplay } from '../../lib/price'
 import { SALE_TYPE_LABEL, type TextbookDetail } from '../../types'
 
+// "장바구니 담기" 자리. 장바구니는 다른 기능(features/cart)이라 여기서 import하지 않고,
+// 라우트(app)가 이 자리에 끼워 넣는다 — 기능끼리 서로 모르게 하는 조립 지점.
+export type AddToCartSlot = (context: {
+  textbook: TextbookDetail
+  quantity: number
+  unitPrice: number
+}) => ReactNode
+
 type TextbookDetailViewProps = {
   textbook: TextbookDetail
+  renderAddToCart?: AddToCartSlot
 }
 
 const SHIPPING_GUIDE = [
@@ -20,7 +29,7 @@ const SHIPPING_GUIDE = [
 ] as const
 
 // 바로 구매는 공용 "준비 중" 화면(/order)으로 간다.
-const TextbookDetailView = ({ textbook }: TextbookDetailViewProps) => {
+const TextbookDetailView = ({ textbook, renderAddToCart }: TextbookDetailViewProps) => {
   const { title, saleType, price, salePrice, coverImageUrl, subject, subtitle, description } =
     textbook
   const { hasDiscount, finalPrice, originalPrice, discountRate } = getPriceDisplay(price, salePrice)
@@ -106,13 +115,7 @@ const TextbookDetailView = ({ textbook }: TextbookDetailViewProps) => {
           </div>
 
           <div className="mt-6 grid grid-cols-2 gap-3">
-            <button
-              type="button"
-              aria-disabled="true"
-              className="h-14 rounded-md border border-primary text-lg font-bold text-primary"
-            >
-              장바구니 담기
-            </button>
+            {renderAddToCart?.({ textbook, quantity, unitPrice: finalPrice })}
             <Link
               href="/order"
               className="flex h-14 items-center justify-center rounded-md bg-primary text-lg font-bold text-white transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

@@ -4,6 +4,7 @@ import './globals.css'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
+import CartLink from '@/features/cart/components/CartLink'
 import Footer from '@/shared/layout/Footer'
 import Header from '@/shared/layout/Header'
 
@@ -31,7 +32,7 @@ const RootLayout = ({ children }: { children: ReactNode }) => {
     <html lang="ko">
       <body>
         <Providers>
-          <Header />
+          <Header cartSlot={<CartLink />} />
           <main>{children}</main>
           <Footer />
         </Providers>
