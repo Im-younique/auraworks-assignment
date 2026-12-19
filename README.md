@@ -31,7 +31,7 @@ npm run dev        # http://localhost:3000
 1. Supabase 프로젝트 생성
 2. 대시보드 **SQL Editor**에서 [`supabase/schema.sql`](supabase/schema.sql) → [`supabase/seed.sql`](supabase/seed.sql) 순서로 실행
    - 테이블 + RLS(누구나 **읽기만** 가능, 쓰기 정책 없음) + 더미 교재 30개
-3. **Project Settings → API**의 Project URL과 anon(public) 키를 `.env.local`에 입력
+3. **Project Settings → API Keys**의 Project URL(`https://<id>.supabase.co`, 뒤에 `/rest/v1` 없이)과 Publishable(또는 legacy anon) 키를 `.env.local`에 입력
    - anon 키는 브라우저에 공개되는 키입니다. 데이터 보호는 RLS가 맡고, service_role 키는 쓰지 않습니다.
 
 ### 스크립트
