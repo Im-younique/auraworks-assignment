@@ -24,6 +24,14 @@
 | import 경로 `@/` 별칭                                                           | 평면 구조와 달리 `features/…/components`처럼 깊어 `../../../`가 생김                                                          | 상대 경로                                                                       |
 | 폰트 Pretendard(npm, 동적 서브셋 CSS)                                           | 시안 글꼴로 보임. 쓰는 글자 범위의 조각 파일만 내려받아 한글 폰트가 가볍다                                                            | `next/font/local` 통짜 가변 폰트(약 2MB)                                        |
 
+## 폴더 구조와 경계
+
+- **`app / features / shared` 세 층 + 의존 방향 `app → features → shared`**. Next.js 공식 문서(project-structure)는 구조를 강제하지 않고 "`app` 밖에 코드를 두는 방식"과 "기능 단위로 나누는 방식"을 함께 소개한다 — 둘을 섞었다.
+- **`textbooks`를 `catalog`·`detail` 화면 폴더로 나눔**: 한 폴더에 목록·상세가 섞여 23개 파일이 되고, 목록용 이름(`CatalogMessage`)을 상세가 쓰는 일이 생겼다. 함께 쓰는 것(타입·API·쿼리 키·가격 규칙)만 루트에 두고 화면끼리는 import하지 않는다. 안내 컴포넌트는 기능과 무관해 `shared/ui/StatusMessage`로 올렸다.
+- **경계는 린트로 강제**(oxlint `no-restricted-imports` + 폴더별 overrides). 관례만으로는 지켜지지 않으므로 어기면 린트가 실패하게 했다. 별도 도구(dependency-cruiser 등) 대신 이미 쓰는 oxlint 규칙이라 의존성이 늘지 않는다. 버린 대안: 직접 짠 import 검사 스크립트 — 린트와 별개라 편집기·커밋 훅에 따로 연결해야 함.
+- 규칙 자체가 맞는지는 `npm run verify:boundaries`로 확인(위반 12건 차단·정상 5건 허용). 한계: 새 기능을 추가하면 override를 손으로 추가해야 한다("다른 기능 전부"를 패턴 하나로 표현할 수 없음).
+- 한계로 남긴 것: 조회 코드는 브라우저용 Supabase 클라이언트를 직접 쓴다. 서버 렌더링으로 바꾸면 클라이언트를 주입받게 고쳐야 한다 — 과제가 CSR이라 의도한 선택.
+
 ## 상세 페이지 (후순위, design2)
 
 - 필수 범위(목록)를 마친 뒤 구현. **목록과 같은 기능 폴더(`features/textbooks`)에 단건 조회·훅·화면만 추가**.

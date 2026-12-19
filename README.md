@@ -48,43 +48,66 @@ npm run dev        # http://localhost:3000
 
 ## 폴더 구조
 
-**라우트(app) / 기능(features) / 공용(shared)** 세 층으로 나눴습니다.
+**라우트(app) / 기능(features) / 공용(shared)** 세 층으로 나누고, 의존 방향을 린트로 강제합니다.
 
 ```
 src/
-  app/                              # 라우팅만 — 페이지는 조립만 하고 로직이 없다
-    layout.tsx                      #   폰트, Header·Footer, Providers
-    providers.tsx                   #   TanStack Query 클라이언트
-    page.tsx                        #   스토어: HeroBanner + <Suspense> TextbookCatalog
-    textbooks/[id]/page.tsx         #   상세: <Suspense> TextbookDetail
-    globals.css                     #   디자인 토큰(@theme) — 색·크기는 여기서만
-  features/                         # 기능 단위 묶음. 새 기능 = 새 폴더
+  app/                                # 라우팅만 — 페이지는 조립만 하고 로직이 없다
+    layout.tsx                        #   폰트, Header·Footer, Providers
+    providers.tsx                     #   TanStack Query 클라이언트
+    page.tsx                          #   스토어: HeroBanner + <Suspense> TextbookCatalog
+    textbooks/[id]/page.tsx           #   상세: <Suspense> TextbookDetail
+    globals.css                       #   디자인 토큰(@theme) — 색·크기는 여기서만
+  features/                           # 기능 단위. 새 기능 = 새 폴더
     banner/components/HeroBanner.tsx
     textbooks/
-      api/textbooks.ts              #   Supabase 조회(데이터 접근은 여기만) + DB 행 → 화면 타입 변환
-      hooks/useTextbooks.ts         #   CSR 조회 훅(TanStack Query, 조건별 캐시)
-      hooks/useCatalogParams.ts     #   URL 쿼리 ↔ 조회 조건
-      lib/price.ts                  #   할인율·가격 표시(순수 함수 + 테스트)
-      lib/catalogParams.ts          #   URL 값 검사·직렬화(순수 함수 + 테스트)
-      components/                   #   TextbookCatalog(상태 선택) → SearchForm·SaleTypeTabs·TextbookGrid·TextbookCard …
-      types.ts                      #   Textbook, SaleType, CatalogQuery
-  shared/                           # 어느 기능에도 속하지 않는 것
-    config/env.ts                   #   공개 환경 변수 읽기·검사
-    lib/supabase/client.ts          #   브라우저용 Supabase 클라이언트(싱글턴)
-    lib/pagination.ts               #   페이지 번호 계산
-    layout/                         #   Header, Footer
-    ui/                             #   Pagination, 아이콘
-supabase/                           # schema.sql(테이블·RLS), seed.sql(더미 30개)
-e2e/                                # Playwright + 가짜 Supabase 응답
-public/images/                      # 히어로·표지 WebP
+      types.ts                        #   Textbook, SaleType, CatalogQuery — 목록·상세 공통(도메인)
+      queryKeys.ts                    #   TanStack Query 키 — 목록·상세 캐시를 한곳에서 관리
+      api/textbooks.ts                #   Supabase 조회(데이터 접근은 여기만) + DB 행 → 화면 타입 변환
+      lib/price.ts                    #   할인율·가격 표시(순수 함수 + 테스트)
+      catalog/                        #   목록 화면
+        components/                   #     TextbookCatalog(상태 선택) → SearchForm·SaleTypeTabs·TextbookGrid·TextbookCard …
+        hooks/                        #     useTextbooks(CSR 조회), useCatalogParams(URL ↔ 조회 조건)
+        lib/catalogParams.ts          #     URL 값 검사·직렬화
+      detail/                         #   상세 화면
+        components/                   #     TextbookDetail(상태 선택) → TextbookDetailView·QuantityStepper
+        hooks/useTextbook.ts          #     CSR 단건 조회
+        lib/                          #     textbookId(주소 검사), quantity(1~99)
+  shared/                             # 어느 기능에도 속하지 않는 것
+    config/env.ts                     #   공개 환경 변수 읽기·검사
+    lib/supabase/client.ts            #   브라우저용 Supabase 클라이언트(싱글턴)
+    lib/pagination.ts                 #   페이지 번호 계산
+    layout/                           #   Header, Footer
+    ui/                               #   Pagination, StatusMessage, 아이콘
+supabase/                             # schema.sql(테이블·RLS), seed.sql(더미 30개)
+e2e/                                  # Playwright + 가짜 Supabase 응답
+public/images/                        # 히어로·표지 WebP
 ```
 
-설계 원칙
+### 설계 원칙
 
-- **의존 방향은 한쪽으로**: `app → features → shared`. 기능끼리는 서로 import하지 않습니다. 기능을 추가·삭제해도 다른 기능에 영향이 없습니다.
+- **의존 방향은 한쪽으로**: `app → features → shared`. 기능끼리는 서로 import하지 않습니다. 기능 폴더를 지워도 그 라우트만 사라집니다.
+- **기능 안에서도 화면끼리 독립**: `textbooks/catalog`와 `textbooks/detail`은 서로 import하지 않고, 둘이 함께 쓰는 것(타입·조회·쿼리 키·가격 규칙)만 `textbooks` 루트에 둡니다. 루트는 화면 폴더에 의존하지 않습니다.
 - **데이터 접근은 `api/` 한 곳**: 컴포넌트·훅은 Supabase를 모릅니다. 백엔드를 FastAPI 등으로 바꾸면 `api/textbooks.ts`만 고치면 됩니다.
-- **화면 상태와 데이터 분리**: 조회 조건은 URL, 서버 데이터는 TanStack Query 캐시, 컴포넌트 `useState`는 입력 중인 검색어 하나뿐입니다.
-- **확장 예**: 상세 페이지는 라우트 파일 하나(`app/textbooks/[id]/page.tsx`) + 같은 기능 폴더에 단건 조회(`fetchTextbook`)·훅(`useTextbook`)·화면 컴포넌트를 더해 만들었습니다. 목록 코드는 카드에 링크를 단 것 말고는 바뀌지 않았습니다.
+- **화면 상태와 데이터 분리**: 조회 조건은 URL, 서버 데이터는 TanStack Query 캐시, 컴포넌트 `useState`는 입력 중인 검색어·수량뿐입니다.
+
+### 규칙은 도구가 지킵니다
+
+위 의존 규칙은 `.oxlintrc.json`의 폴더별 `no-restricted-imports`로 강제됩니다. 어기면 린트(커밋 훅·`npm run check`)가 실패합니다.
+
+| 위치                                          | 막는 import                                                                              |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `shared/**`                                   | `features`, `app`, Supabase(클라이언트 파일 제외)                                        |
+| `features/banner/**`                          | 다른 기능(`textbooks`), `app`, Supabase                                                  |
+| `features/textbooks/**` 루트                  | 다른 기능, `app`, 자기 하위 화면(`catalog`·`detail`), Supabase(`api/`만 클라이언트 허용) |
+| `features/textbooks/catalog/**` ↔ `detail/**` | 서로, 다른 기능, `app`, Supabase                                                         |
+| `app/**`                                      | Supabase(조회는 기능의 `api/`를 거친다)                                                  |
+
+규칙이 막을 것은 막고 허용할 것은 허용하는지는 `npm run verify:boundaries`가 영역마다 임시 파일로 확인합니다(17개 경우).
+
+### 확장해 본 기록
+
+상세 페이지(후순위 시안)를 추가하는 커밋은 **473줄을 더하는 동안 기존 코드는 6줄만 고쳤습니다**. 고친 곳은 카드에 링크를 단 것과 같은 기능 폴더의 타입·조회 함수 추가뿐이고, 목록 로직·`shared`·다른 기능은 그대로였습니다. 이후 목록·상세를 `catalog`·`detail`로 나눠 다음 화면(예: 장바구니)을 추가할 때도 같은 방식이 되게 했습니다.
 
 ## CSR 확인 방법
 

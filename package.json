@@ -15,7 +15,8 @@
     "test:e2e": "playwright test",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test:run && npm run build",
     "check:all": "npm run check && npm run test:e2e",
-    "prepare": "[ ! -d .git ] || lefthook install"
+    "prepare": "[ ! -d .git ] || lefthook install",
+    "verify:boundaries": "sh scripts/verify-boundaries.sh"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",

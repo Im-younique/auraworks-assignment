@@ -56,5 +56,237 @@
     "jsx-a11y/role-supports-aria-props": "error",
     "jsx-a11y/tabindex-no-positive": "error"
   },
-  "ignorePatterns": [".next", "node_modules", "docs/ref", "next-env.d.ts"]
+  "ignorePatterns": [".next", "node_modules", "docs/ref", "next-env.d.ts"],
+  "overrides": [
+    {
+      "files": ["src/app/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@supabase/*"],
+                "message": "Supabase SDK는 shared/lib/supabase에서만 쓴다."
+              },
+              {
+                "group": ["@/shared/lib/supabase/*", "**/lib/supabase/*"],
+                "message": "Supabase 조회는 features/<기능>/api/에서만 한다."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/shared/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/features/*", "@/features/**", "**/features/**"],
+                "message": "shared는 features에 의존하지 않는다(의존 방향 app → features → shared)."
+              },
+              {
+                "group": ["@/app/*", "@/app/**"],
+                "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
+              },
+              {
+                "group": ["@supabase/*"],
+                "message": "Supabase SDK는 shared/lib/supabase에서만 쓴다."
+              },
+              {
+                "group": ["@/shared/lib/supabase/*", "**/lib/supabase/*"],
+                "message": "Supabase 조회는 features/<기능>/api/에서만 한다."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/shared/lib/supabase/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/features/*", "@/features/**", "**/features/**"],
+                "message": "shared는 features에 의존하지 않는다(의존 방향 app → features → shared)."
+              },
+              {
+                "group": ["@/app/*", "@/app/**"],
+                "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/banner/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/features/textbooks/*", "@/features/textbooks/**", "**/textbooks/**"],
+                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+              },
+              {
+                "group": ["@/app/*", "@/app/**"],
+                "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
+              },
+              {
+                "group": ["@supabase/*"],
+                "message": "Supabase SDK는 shared/lib/supabase에서만 쓴다."
+              },
+              {
+                "group": ["@/shared/lib/supabase/*", "**/lib/supabase/*"],
+                "message": "Supabase 조회는 features/<기능>/api/에서만 한다."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/textbooks/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/features/banner/*", "@/features/banner/**", "**/banner/**"],
+                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+              },
+              {
+                "group": ["@/app/*", "@/app/**"],
+                "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
+              },
+              {
+                "group": [
+                  "@/features/textbooks/catalog/**",
+                  "@/features/textbooks/detail/**",
+                  "**/catalog/**",
+                  "**/detail/**"
+                ],
+                "message": "textbooks 루트(types·api·lib)는 catalog·detail에 의존하지 않는다."
+              },
+              {
+                "group": ["@supabase/*"],
+                "message": "Supabase SDK는 shared/lib/supabase에서만 쓴다."
+              },
+              {
+                "group": ["@/shared/lib/supabase/*", "**/lib/supabase/*"],
+                "message": "Supabase 조회는 features/<기능>/api/에서만 한다."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/textbooks/api/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/features/banner/*", "@/features/banner/**", "**/banner/**"],
+                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+              },
+              {
+                "group": ["@/app/*", "@/app/**"],
+                "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
+              },
+              {
+                "group": [
+                  "@/features/textbooks/catalog/**",
+                  "@/features/textbooks/detail/**",
+                  "**/catalog/**",
+                  "**/detail/**"
+                ],
+                "message": "textbooks 루트(types·api·lib)는 catalog·detail에 의존하지 않는다."
+              },
+              {
+                "group": ["@supabase/*"],
+                "message": "Supabase SDK는 shared/lib/supabase에서만 쓴다."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/textbooks/catalog/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/features/banner/*", "@/features/banner/**", "**/banner/**"],
+                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+              },
+              {
+                "group": ["@/app/*", "@/app/**"],
+                "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
+              },
+              {
+                "group": ["@/features/textbooks/detail/**", "**/detail/**"],
+                "message": "textbooks의 catalog·detail은 서로 import하지 않는다(공통 코드는 textbooks 루트로)."
+              },
+              {
+                "group": ["@supabase/*"],
+                "message": "Supabase SDK는 shared/lib/supabase에서만 쓴다."
+              },
+              {
+                "group": ["@/shared/lib/supabase/*", "**/lib/supabase/*"],
+                "message": "Supabase 조회는 features/<기능>/api/에서만 한다."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/textbooks/detail/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/features/banner/*", "@/features/banner/**", "**/banner/**"],
+                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+              },
+              {
+                "group": ["@/app/*", "@/app/**"],
+                "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
+              },
+              {
+                "group": ["@/features/textbooks/catalog/**", "**/catalog/**"],
+                "message": "textbooks의 catalog·detail은 서로 import하지 않는다(공통 코드는 textbooks 루트로)."
+              },
+              {
+                "group": ["@supabase/*"],
+                "message": "Supabase SDK는 shared/lib/supabase에서만 쓴다."
+              },
+              {
+                "group": ["@/shared/lib/supabase/*", "**/lib/supabase/*"],
+                "message": "Supabase 조회는 features/<기능>/api/에서만 한다."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }

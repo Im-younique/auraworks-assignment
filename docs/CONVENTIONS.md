@@ -16,8 +16,9 @@
 
 ## 2. 구조·이름
 
-- 구조는 README "폴더 구조". 의존 방향 `app → features → shared`, 기능끼리 import 금지.
+- 구조는 README "폴더 구조". 의존 방향 `app → features → shared`, 기능끼리 import 금지. 기능 안의 화면 폴더(`textbooks/catalog`·`detail`)끼리도 import 금지 — 둘이 함께 쓰는 것은 기능 루트로 올린다.
 - 데이터 접근(Supabase)은 `features/<기능>/api/`에만. 컴포넌트에서 클라이언트를 직접 부르지 않는다.
+- 위 규칙은 `.oxlintrc.json` `overrides`의 `no-restricted-imports`가 강제한다. **새 기능 폴더를 만들면** 그 폴더용 override를 추가하고, 기존 기능의 금지 목록에 새 기능을 넣은 뒤 `scripts/verify-boundaries.sh`에 경우를 추가해 `npm run verify:boundaries`로 확인한다. override는 같은 파일에 여러 개가 맞으면 뒤의 것이 규칙을 통째로 덮어쓰므로, 넓은 범위 → 좁은 범위 순서로 두고 영역마다 금지 목록 전체를 적는다.
 - 파일 하나에 책임 하나. 컴포넌트는 **화살표 함수 + default export**, 훅·유틸·타입은 named export. 예외: `shared/ui/icons.tsx`(아이콘 묶음).
 - 이름: 컴포넌트 `PascalCase`, 훅 `useXxx`, 불리언 `is/has/can`, 상수 `UPPER_SNAKE_CASE`, 핸들러 props `onXxx`·내부 `handleXxx`.
 - import는 `@/` 별칭(같은 기능 안은 상대 경로).

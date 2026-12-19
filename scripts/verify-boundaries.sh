@@ -1,0 +1,40 @@
+#!/bin/sh
+# import 경계 규칙(.oxlintrc.json overrides)이 막을 것은 막고 허용할 것은 허용하는지 확인한다.
+# 규칙을 고친 뒤 실행: npm run verify:boundaries
+# 영역마다 임시 파일을 만들어 oxlint를 돌리고 바로 지운다.
+set -u
+pass=0
+fail=0
+
+check() { # 기대(block|allow) 파일 import문
+  printf '%s\n' "$3" > "$2"
+  if npx oxlint "$2" 2>/dev/null | grep -q 'no-restricted-imports'; then got=block; else got=allow; fi
+  rm -f "$2"
+  if [ "$got" = "$1" ]; then pass=$((pass + 1)); else fail=$((fail + 1)); echo "✗ 기대 $1, 결과 $got: $2 ← $3"; fi
+}
+
+# shared는 features·app에 의존하지 않는다
+check block src/shared/ui/__case.ts "import '@/features/textbooks/types'"
+check block src/shared/ui/__case.ts "import '../../features/textbooks/types'"
+check block src/shared/ui/__case.ts "import '@/app/providers'"
+# 기능끼리 서로 import하지 않는다
+check block src/features/banner/components/__case.ts "import '@/features/textbooks/types'"
+# textbooks의 catalog·detail은 서로 import하지 않고, 루트는 둘에 의존하지 않는다
+check block src/features/textbooks/catalog/components/__case.ts "import '../../detail/lib/quantity'"
+check block src/features/textbooks/catalog/components/__case.ts "import '@/features/textbooks/detail/hooks/useTextbook'"
+check block src/features/textbooks/detail/components/__case.ts "import '../../catalog/lib/catalogParams'"
+check block src/features/textbooks/lib/__case.ts "import '../catalog/lib/catalogParams'"
+# Supabase는 api/(클라이언트)와 shared/lib/supabase(SDK)에서만
+check block src/features/textbooks/catalog/components/__case.ts "import '@/shared/lib/supabase/client'"
+check block src/features/textbooks/catalog/components/__case.ts "import '@supabase/supabase-js'"
+check block src/app/__case.ts "import '@/shared/lib/supabase/client'"
+check block src/features/textbooks/api/__case.ts "import '@supabase/supabase-js'"
+# 허용되어야 하는 것
+check allow src/features/textbooks/api/__case.ts "import '@/shared/lib/supabase/client'"
+check allow src/features/textbooks/catalog/components/__case.ts "import '../../lib/price'"
+check allow src/features/textbooks/detail/components/__case.ts "import '@/shared/ui/StatusMessage'"
+check allow src/shared/lib/supabase/__case.ts "import '@supabase/supabase-js'"
+check allow src/app/__case.ts "import '@/features/textbooks/catalog/components/TextbookCatalog'"
+
+echo "import 경계 규칙: 통과 $pass, 실패 $fail"
+[ "$fail" -eq 0 ]
