@@ -6,5 +6,5 @@ import type { CatalogQuery } from './types'
 export const textbookKeys = {
   all: ['textbooks'] as const,
   list: (query: CatalogQuery) => [...textbookKeys.all, 'list', query] as const,
-  detail: (id: number) => [...textbookKeys.all, 'detail', id] as const,
+  detail: (id: number | null) => [...textbookKeys.all, 'detail', id] as const,
 }
