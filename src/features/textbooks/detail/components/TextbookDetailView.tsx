@@ -17,7 +17,7 @@ const SHIPPING_GUIDE = [
   { label: '교환·반품', text: '신청 전 스토어의 교환·반품 정책을 확인해 주세요.' },
 ] as const
 
-// 장바구니·구매는 과제 범위 밖이라 버튼 모양만 둔다(aria-disabled).
+// 바로 구매는 공용 "준비 중" 화면(/order)으로 간다.
 const TextbookDetailView = ({ textbook }: TextbookDetailViewProps) => {
   const { title, saleType, price, salePrice, coverImageUrl, subject, subtitle, description } =
     textbook
@@ -111,13 +111,12 @@ const TextbookDetailView = ({ textbook }: TextbookDetailViewProps) => {
             >
               장바구니 담기
             </button>
-            <button
-              type="button"
-              aria-disabled="true"
-              className="h-14 rounded-md bg-primary text-lg font-bold text-white"
+            <Link
+              href="/order"
+              className="flex h-14 items-center justify-center rounded-md bg-primary text-lg font-bold text-white transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               바로 구매
-            </button>
+            </Link>
           </div>
         </div>
       </div>

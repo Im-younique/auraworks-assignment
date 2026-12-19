@@ -5,12 +5,12 @@ import { usePathname } from 'next/navigation'
 
 import { getNavCurrent } from './navCurrent'
 
-// 시안에 보이는 메뉴. 스토어만 실제 페이지가 있고 나머지는 이동할 화면이 없어 모양만 둔다.
+// 시안에 보이는 메뉴. 스토어 외에는 공용 "준비 중" 화면으로 간다(app/(coming-soon)).
 const NAV_ITEMS = [
   { label: '스토어', href: '/', sectionPrefixes: ['/textbooks/'] },
-  { label: 'AI OMR WORK', href: null, sectionPrefixes: [] },
-  { label: '챌린지', href: null, sectionPrefixes: [] },
-  { label: '히든카이스 소개', href: null, sectionPrefixes: [] },
+  { label: 'AI OMR WORK', href: '/ai-omr-work', sectionPrefixes: [] },
+  { label: '챌린지', href: '/challenge', sectionPrefixes: [] },
+  { label: '히든카이스 소개', href: '/about', sectionPrefixes: [] },
 ] as const
 
 type NavListProps = {
@@ -18,26 +18,22 @@ type NavListProps = {
 }
 
 const linkClass =
-  'text-lg font-medium text-muted aria-[current]:text-primary data-[fallback-active]:text-primary'
+  'rounded-sm text-lg font-medium text-muted hover:text-ink-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-[current]:text-primary aria-[current]:hover:text-primary data-[fallback-active]:text-primary'
 
 const NavList = ({ pathname }: NavListProps) => {
   return (
     <ul className="flex items-center gap-8">
       {NAV_ITEMS.map(({ label, href, sectionPrefixes }) => (
         <li key={label}>
-          {href ? (
-            <Link
-              href={href}
-              aria-current={pathname ? getNavCurrent(pathname, href, sectionPrefixes) : undefined}
-              // 주소를 아직 모를 때(fallback)는 스토어를 활성 모양으로 — 아래 HeaderNavFallback 참고
-              data-fallback-active={pathname === null && href === '/' ? '' : undefined}
-              className={linkClass}
-            >
-              {label}
-            </Link>
-          ) : (
-            <span className="cursor-default text-lg font-medium text-muted">{label}</span>
-          )}
+          <Link
+            href={href}
+            aria-current={pathname ? getNavCurrent(pathname, href, sectionPrefixes) : undefined}
+            // 주소를 아직 모를 때(fallback)는 스토어를 활성 모양으로 — 아래 HeaderNavFallback 참고
+            data-fallback-active={pathname === null && href === '/' ? '' : undefined}
+            className={linkClass}
+          >
+            {label}
+          </Link>
         </li>
       ))}
     </ul>

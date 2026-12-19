@@ -5,11 +5,10 @@ import { BellIcon, CartIcon, UserIcon } from '@/shared/ui/icons'
 
 import HeaderNav, { HeaderNavFallback } from './HeaderNav'
 
-// 화면 밖 기능(장바구니·알림·마이페이지)은 과제 범위가 아니라 버튼 모양만 둔다. 배지 숫자는 시안 값.
+// 화면 밖 기능(장바구니·알림)은 과제 범위가 아니라 버튼 모양만 둔다. 배지 숫자는 시안 값.
 const UTILITY_ITEMS = [
   { label: '장바구니', Icon: CartIcon, badge: 1 },
   { label: '알림', Icon: BellIcon, badge: 1 },
-  { label: '마이페이지', Icon: UserIcon, badge: 0 },
 ] as const
 
 const Header = () => {
@@ -42,6 +41,15 @@ const Header = () => {
               </button>
             </li>
           ))}
+          <li>
+            <Link
+              href="/mypage"
+              className="flex rounded-sm text-icon hover:text-ink-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <UserIcon />
+              <span className="sr-only">마이페이지</span>
+            </Link>
+          </li>
         </ul>
       </div>
     </header>
