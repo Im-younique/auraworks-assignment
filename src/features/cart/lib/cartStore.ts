@@ -1,4 +1,4 @@
-import type { CartItem } from '../types'
+import type { CartItem } from '@/features/cart/types'
 import { parseCartItems } from './cartItems'
 
 // 브라우저 localStorage에 둔 장바구니를 React가 구독하는 외부 저장소(useSyncExternalStore 용).

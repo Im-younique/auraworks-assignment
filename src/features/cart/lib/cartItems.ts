@@ -1,6 +1,6 @@
 import { clampQuantity } from '@/shared/lib/quantity'
 
-import type { CartItem, CartItemInput } from '../types'
+import type { CartItem, CartItemInput } from '@/features/cart/types'
 
 // 장바구니 계산은 순수 함수로 둔다 — 저장(localStorage)·화면과 떼어 테스트한다.
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import type { CartItem } from '../types'
+import type { CartItem } from '@/features/cart/types'
 import {
   addCartItem,
   getCartTotal,

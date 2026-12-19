@@ -1,4 +1,4 @@
-import { isSaleType, type CatalogQuery } from '../../types'
+import { isSaleType, type CatalogQuery } from '@/features/textbooks/types'
 
 // URL 쿼리 ↔ 목록 조회 조건. URL은 사용자가 고칠 수 있으므로 값을 검사해 안전한 기본값으로 바꾼다.
 export const KEYWORD_MAX_LENGTH = 50

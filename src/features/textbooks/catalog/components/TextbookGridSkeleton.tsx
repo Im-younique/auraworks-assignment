@@ -1,4 +1,4 @@
-import { PAGE_SIZE } from '../../constants'
+import { PAGE_SIZE } from '@/features/textbooks/constants'
 import TextbookCardSkeleton from './TextbookCardSkeleton'
 import TextbookGrid from './TextbookGrid'
 

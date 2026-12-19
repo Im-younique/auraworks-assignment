@@ -1,13 +1,13 @@
 import { getSupabaseClient } from '@/shared/lib/supabase/client'
 
-import { PAGE_SIZE } from '../constants'
+import { PAGE_SIZE } from '@/features/textbooks/constants'
 import {
   isSaleType,
   type CatalogQuery,
   type Textbook,
   type TextbookDetail,
   type TextbookPage,
-} from '../types'
+} from '@/features/textbooks/types'
 
 // 교재 데이터 접근은 이 파일에만 둔다. 백엔드를 바꿔도 훅·컴포넌트는 그대로 쓸 수 있게
 // DB 행(snake_case)을 화면 타입(Textbook)으로 바꿔서 돌려준다.

@@ -2,8 +2,8 @@
 
 import { showToast } from '@/shared/lib/toast'
 
-import { useCart } from '../hooks/useCart'
-import type { CartItemInput } from '../types'
+import { useCart } from '@/features/cart/hooks/useCart'
+import type { CartItemInput } from '@/features/cart/types'
 
 type AddToCartButtonProps = {
   item: CartItemInput

@@ -1,8 +1,8 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 
-import { fetchTextbooks } from '../../api/textbooks'
-import { textbookKeys } from '../../queryKeys'
-import type { CatalogQuery } from '../../types'
+import { fetchTextbooks } from '@/features/textbooks/api/textbooks'
+import { textbookKeys } from '@/features/textbooks/queryKeys'
+import type { CatalogQuery } from '@/features/textbooks/types'
 
 export const useTextbooks = (query: CatalogQuery) =>
   useQuery({

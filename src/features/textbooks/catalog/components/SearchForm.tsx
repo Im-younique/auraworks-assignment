@@ -4,7 +4,7 @@ import { useRef, useState, type FormEvent } from 'react'
 
 import { CloseIcon, SearchIcon } from '@/shared/ui/icons'
 
-import { KEYWORD_MAX_LENGTH } from '../lib/catalogParams'
+import { KEYWORD_MAX_LENGTH } from '@/features/textbooks/catalog/lib/catalogParams'
 
 type SearchFormProps = {
   keyword: string

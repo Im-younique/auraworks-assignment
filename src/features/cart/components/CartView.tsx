@@ -6,8 +6,8 @@ import Link from 'next/link'
 import { formatPrice } from '@/shared/lib/formatPrice'
 import QuantityStepper from '@/shared/ui/QuantityStepper'
 
-import { useCart } from '../hooks/useCart'
-import { getCartTotal } from '../lib/cartItems'
+import { useCart } from '@/features/cart/hooks/useCart'
+import { getCartTotal } from '@/features/cart/lib/cartItems'
 
 const linkButtonClass =
   'flex h-12 items-center justify-center rounded-md text-base font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'

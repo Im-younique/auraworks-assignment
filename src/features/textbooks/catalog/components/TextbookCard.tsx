@@ -3,8 +3,8 @@ import Link from 'next/link'
 
 import { formatPrice } from '@/shared/lib/formatPrice'
 
-import { getPriceDisplay } from '../../lib/price'
-import { SALE_TYPE_LABEL, type Textbook } from '../../types'
+import { getPriceDisplay } from '@/features/textbooks/lib/price'
+import { SALE_TYPE_LABEL, type Textbook } from '@/features/textbooks/types'
 
 type TextbookCardProps = {
   textbook: Textbook

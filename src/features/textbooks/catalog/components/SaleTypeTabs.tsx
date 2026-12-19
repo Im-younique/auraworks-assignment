@@ -1,4 +1,4 @@
-import { SALE_TYPE_LABEL, type SaleType } from '../../types'
+import { SALE_TYPE_LABEL, type SaleType } from '@/features/textbooks/types'
 
 type SaleTypeTabsProps = {
   value: SaleType | null

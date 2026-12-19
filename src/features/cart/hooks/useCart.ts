@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from 'react'
 
-import type { CartItemInput } from '../types'
-import { addCartItem, removeCartItem, setCartItemQuantity } from '../lib/cartItems'
-import { cartStore } from '../lib/cartStore'
+import type { CartItemInput } from '@/features/cart/types'
+import { addCartItem, removeCartItem, setCartItemQuantity } from '@/features/cart/lib/cartItems'
+import { cartStore } from '@/features/cart/lib/cartStore'
 
 const actions = {
   add: (input: CartItemInput, quantity: number) =>

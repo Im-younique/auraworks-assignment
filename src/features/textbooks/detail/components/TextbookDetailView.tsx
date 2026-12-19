@@ -7,8 +7,8 @@ import { useState, type ReactNode } from 'react'
 import { formatPrice } from '@/shared/lib/formatPrice'
 import QuantityStepper from '@/shared/ui/QuantityStepper'
 
-import { getPriceDisplay } from '../../lib/price'
-import { SALE_TYPE_LABEL, type TextbookDetail } from '../../types'
+import { getPriceDisplay } from '@/features/textbooks/lib/price'
+import { SALE_TYPE_LABEL, type TextbookDetail } from '@/features/textbooks/types'
 
 // "장바구니 담기" 자리. 장바구니는 다른 기능(features/cart)이라 여기서 import하지 않고,
 // 라우트(app)가 이 자리에 끼워 넣는다 — 기능끼리 서로 모르게 하는 조립 지점.

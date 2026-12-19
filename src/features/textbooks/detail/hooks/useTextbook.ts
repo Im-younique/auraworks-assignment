@@ -1,7 +1,7 @@
 import { skipToken, useQuery } from '@tanstack/react-query'
 
-import { fetchTextbook } from '../../api/textbooks'
-import { textbookKeys } from '../../queryKeys'
+import { fetchTextbook } from '@/features/textbooks/api/textbooks'
+import { textbookKeys } from '@/features/textbooks/queryKeys'
 
 export const useTextbook = (id: number | null) =>
   useQuery({

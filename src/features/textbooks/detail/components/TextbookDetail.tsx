@@ -5,8 +5,8 @@ import type { ReactNode } from 'react'
 
 import StatusMessage from '@/shared/ui/StatusMessage'
 
-import { useTextbook } from '../hooks/useTextbook'
-import { parseTextbookId } from '../lib/textbookId'
+import { useTextbook } from '@/features/textbooks/detail/hooks/useTextbook'
+import { parseTextbookId } from '@/features/textbooks/detail/lib/textbookId'
 import TextbookDetailSkeleton from './TextbookDetailSkeleton'
 import TextbookDetailView, { type AddToCartSlot } from './TextbookDetailView'
 
