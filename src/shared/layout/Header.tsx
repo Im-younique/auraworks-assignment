@@ -1,15 +1,14 @@
 import Link from 'next/link'
 import { Suspense } from 'react'
 
-import { BellIcon, CartIcon, UserIcon } from '@/shared/ui/icons'
+import CountBadge from '@/shared/ui/CountBadge'
+import { CartIcon, UserIcon } from '@/shared/ui/icons'
 
 import HeaderNav, { HeaderNavFallback } from './HeaderNav'
+import NotificationMenu from './NotificationMenu'
 
-// 화면 밖 기능(장바구니·알림)은 과제 범위가 아니라 버튼 모양만 둔다. 배지 숫자는 시안 값.
-const UTILITY_ITEMS = [
-  { label: '장바구니', Icon: CartIcon, badge: 1 },
-  { label: '알림', Icon: BellIcon, badge: 1 },
-] as const
+// 장바구니는 아직 모양만(배지 숫자는 시안 값).
+const CART_BADGE = 1
 
 const Header = () => {
   return (
@@ -26,21 +25,16 @@ const Header = () => {
         </nav>
 
         <ul className="ml-auto flex items-center gap-7">
-          {UTILITY_ITEMS.map(({ label, Icon, badge }) => (
-            <li key={label}>
-              <button type="button" aria-disabled="true" className="relative flex text-icon">
-                <Icon />
-                <span className="sr-only">{label}</span>
-                {badge > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 flex size-3.5 items-center justify-center rounded-full bg-primary text-badge leading-none font-medium text-white">
-                    <span className="sr-only">새 항목 </span>
-                    {badge}
-                    <span className="sr-only">개</span>
-                  </span>
-                )}
-              </button>
-            </li>
-          ))}
+          <li>
+            <button type="button" aria-disabled="true" className="relative flex text-icon">
+              <CartIcon />
+              <span className="sr-only">장바구니</span>
+              <CountBadge count={CART_BADGE} label="담긴 교재" />
+            </button>
+          </li>
+          <li>
+            <NotificationMenu />
+          </li>
           <li>
             <Link
               href="/mypage"

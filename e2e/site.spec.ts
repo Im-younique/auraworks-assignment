@@ -34,6 +34,28 @@ test.describe('사이트 공통', () => {
     await expect(storeLink).not.toHaveAttribute('aria-current')
   })
 
+  test('알림: 더미 알림 1개를 열고, Esc·바깥 클릭으로 닫는다', async ({ page }) => {
+    await mockSupabase(page)
+    await page.goto('/')
+    const bell = page.getByRole('button', { name: /알림/ })
+    const panel = page.getByRole('region', { name: '알림' })
+
+    await bell.click()
+    await expect(bell).toHaveAttribute('aria-expanded', 'true')
+    await expect(panel).toContainText('시즌7')
+    await expectNoA11yViolations(page)
+
+    await page.keyboard.press('Escape')
+    await expect(panel).toBeHidden()
+    await expect(bell).toBeFocused()
+
+    await bell.click()
+    await expect(panel).toBeVisible()
+    await page.getByRole('heading', { name: '히든카이스', level: 2 }).click()
+    await expect(panel).toBeHidden()
+    await expect(bell).toHaveAttribute('aria-expanded', 'false')
+  })
+
   test('파비콘과 링크 미리보기(OG) 메타데이터', async ({ page, request }) => {
     await mockSupabase(page)
     await page.goto('/')
