@@ -1,6 +1,12 @@
 import { getSupabaseClient } from '@/shared/lib/supabase/client'
 
-import { isSaleType, type CatalogQuery, type Textbook, type TextbookPage } from '../types'
+import {
+  isSaleType,
+  type CatalogQuery,
+  type Textbook,
+  type TextbookDetail,
+  type TextbookPage,
+} from '../types'
 
 // 교재 데이터 접근은 이 파일에만 둔다. 백엔드를 바꿔도 훅·컴포넌트는 그대로 쓸 수 있게
 // DB 행(snake_case)을 화면 타입(Textbook)으로 바꿔서 돌려준다.
@@ -8,6 +14,7 @@ import { isSaleType, type CatalogQuery, type Textbook, type TextbookPage } from 
 export const PAGE_SIZE = 12
 
 const LIST_COLUMNS = 'id, title, sale_type, price, sale_price, cover_image_url'
+const DETAIL_COLUMNS = `${LIST_COLUMNS}, subject, subtitle, description`
 
 // 범위를 벗어난 페이지(예: 마지막 페이지보다 큰 page)를 요청했을 때 PostgREST 오류 코드
 const RANGE_NOT_SATISFIABLE = 'PGRST103'
@@ -69,4 +76,28 @@ export const fetchTextbooks = async (
   const totalCount = count ?? items.length
   // 오류 없이 빈 배열이 오는 경우도 같은 뜻으로 처리
   return { items, totalCount, isOutOfRange: page > 1 && items.length === 0 && totalCount > 0 }
+}
+
+const isNullableString = (value: unknown): value is string | null =>
+  value === null || typeof value === 'string'
+
+const toTextbookDetail = (row: Record<string, unknown>): TextbookDetail | null => {
+  const textbook = toTextbook(row)
+  const { subject, subtitle, description } = row
+  if (!textbook || typeof subject !== 'string') return null
+  if (!isNullableString(subtitle) || !isNullableString(description)) return null
+  return { ...textbook, subject, subtitle, description }
+}
+
+// 단건 조회. 없는 id면 null(화면에서 "찾을 수 없음").
+export const fetchTextbook = async (
+  id: number,
+  signal?: AbortSignal,
+): Promise<TextbookDetail | null> => {
+  let query = getSupabaseClient().from('textbooks').select(DETAIL_COLUMNS).eq('id', id)
+  if (signal) query = query.abortSignal(signal)
+
+  const { data, error } = await query.maybeSingle()
+  if (error) throw new Error(error.message)
+  return data ? toTextbookDetail(data) : null
 }

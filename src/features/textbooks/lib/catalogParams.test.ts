@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { parseCatalogParams, toCatalogSearch } from './catalogParams'
+import { parseCatalogParams, parseTextbookId, toCatalogSearch } from './catalogParams'
 
 const parse = (search: string) => parseCatalogParams(new URLSearchParams(search))
 
@@ -47,5 +47,20 @@ describe('toCatalogSearch', () => {
   it('parse ↔ toCatalogSearch 왕복', () => {
     const query = { keyword: '시즌7', saleType: 'pass' as const, page: 2 }
     expect(parseCatalogParams(new URLSearchParams(toCatalogSearch(query)))).toEqual(query)
+  })
+})
+
+describe('parseTextbookId', () => {
+  it.each([
+    { value: '12', expected: 12 },
+    { value: '0', expected: null },
+    { value: '-1', expected: null },
+    { value: '1.5', expected: null },
+    { value: 'abc', expected: null },
+    { value: '99999999999999999999', expected: null },
+    { value: undefined, expected: null },
+    { value: ['1'], expected: null },
+  ])('$value → $expected', ({ value, expected }) => {
+    expect(parseTextbookId(value)).toBe(expected)
   })
 })

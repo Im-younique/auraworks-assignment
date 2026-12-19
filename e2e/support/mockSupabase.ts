@@ -10,6 +10,9 @@ export type MockTextbookRow = {
   price: number
   sale_price: number | null
   cover_image_url: string
+  subject: string
+  subtitle: string | null
+  description: string | null
 }
 
 // 30개(3페이지). 첫 페이지는 시안 순서(단품, 패스, 패스, 패스, …)
@@ -23,6 +26,9 @@ export const MOCK_TEXTBOOKS: MockTextbookRow[] = Array.from({ length: 30 }, (_, 
     price: isSingle ? 40000 : 76000,
     sale_price: isSingle ? null : 64800,
     cover_image_url: isSingle ? '/images/cover-single.webp' : '/images/cover-pass.webp',
+    subject: '수학',
+    subtitle: '2026학년도 수능 대비 수학 실전 모의고사',
+    description: '시간을 재고 한 회를 끝까지 풀어보세요.',
   }
 })
 
@@ -36,6 +42,7 @@ const CORS_HEADERS = {
 const filterRows = (rows: MockTextbookRow[], url: URL) => {
   const title = url.searchParams.get('title') // "ilike.%시즌7%"
   const saleType = url.searchParams.get('sale_type') // "eq.pass"
+  const id = url.searchParams.get('id') // "eq.30" (상세 단건 조회)
   return rows.filter((row) => {
     if (title) {
       const keyword = title
@@ -45,6 +52,7 @@ const filterRows = (rows: MockTextbookRow[], url: URL) => {
       if (!row.title.toLowerCase().includes(keyword.toLowerCase())) return false
     }
     if (saleType && row.sale_type !== saleType.replace(/^eq\./, '')) return false
+    if (id && String(row.id) !== id.replace(/^eq\./, '')) return false
     return true
   })
 }

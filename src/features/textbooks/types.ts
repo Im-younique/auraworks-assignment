@@ -20,6 +20,13 @@ export type Textbook = {
   coverImageUrl: string
 }
 
+// 상세 화면용 — 목록 필드 + 과목·부제·설명
+export type TextbookDetail = Textbook & {
+  subject: string
+  subtitle: string | null
+  description: string | null
+}
+
 // 목록 조회 조건 — URL 쿼리(q·type·page)와 1:1
 export type CatalogQuery = {
   keyword: string
