@@ -8,10 +8,14 @@ type PaginationProps = {
 }
 
 const buttonClass =
-  'flex size-10 items-center justify-center rounded-md border border-primary text-primary transition-colors hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent aria-[current=page]:bg-primary aria-[current=page]:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+  'flex size-10 items-center justify-center rounded-md border border-primary text-primary transition-colors hover:bg-primary/10 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:bg-transparent aria-[current=page]:bg-primary aria-[current=page]:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
 const Pagination = ({ page, totalPages, onChange }: PaginationProps) => {
   if (totalPages <= 1) return null
+
+  // 처음·끝에서 이전·다음은 disabled 대신 aria-disabled — disabled가 되면 키보드 포커스가 body로 빠진다
+  const isFirst = page <= 1
+  const isLast = page >= totalPages
 
   return (
     <nav aria-label="페이지 이동">
@@ -20,8 +24,8 @@ const Pagination = ({ page, totalPages, onChange }: PaginationProps) => {
           <button
             type="button"
             className={buttonClass}
-            onClick={() => onChange(page - 1)}
-            disabled={page <= 1}
+            onClick={() => !isFirst && onChange(page - 1)}
+            aria-disabled={isFirst}
             aria-label="이전 페이지"
           >
             <ChevronLeftIcon />
@@ -44,8 +48,8 @@ const Pagination = ({ page, totalPages, onChange }: PaginationProps) => {
           <button
             type="button"
             className={buttonClass}
-            onClick={() => onChange(page + 1)}
-            disabled={page >= totalPages}
+            onClick={() => !isLast && onChange(page + 1)}
+            aria-disabled={isLast}
             aria-label="다음 페이지"
           >
             <ChevronRightIcon />

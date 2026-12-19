@@ -59,17 +59,31 @@ test.describe('스토어 목록', () => {
     await page.goto('/')
     await expect(cards(page)).toHaveCount(12)
 
-    await expect(pagination(page).getByRole('button', { name: '이전 페이지' })).toBeDisabled()
+    await expect(pagination(page).getByRole('button', { name: '이전 페이지' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    )
 
     await pagination(page)
       .getByRole('button', { name: pageButtonName(3) })
       .click()
     await expect(page).toHaveURL(/\?page=3$/)
     await expect(cards(page)).toHaveCount(MOCK_TEXTBOOKS.length - 24)
-    await expect(pagination(page).getByRole('button', { name: '다음 페이지' })).toBeDisabled()
+    // 키보드로 끝 페이지까지 가도 포커스가 버튼에 남는다(disabled면 포커스가 body로 빠진다)
+    await page.goBack()
+    await expect(cards(page)).toHaveCount(12)
+    await page.goto('/?page=2')
+    const next = pagination(page).getByRole('button', { name: '다음 페이지' })
+    await next.focus()
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(/\?page=3$/)
+    await expect(next).toHaveAttribute('aria-disabled', 'true')
+    await expect(next).toBeFocused()
+    await page.keyboard.press('Enter') // 끝에서는 눌러도 그대로
+    await expect(page).toHaveURL(/\?page=3$/)
 
     await page.goBack()
-    await expect(page).toHaveURL(/\/$/)
+    await expect(page).toHaveURL(/\?page=2$/)
     await expect(cards(page)).toHaveCount(12)
   })
 
