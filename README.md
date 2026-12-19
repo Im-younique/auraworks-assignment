@@ -19,7 +19,7 @@ Next.js + Supabase로 교재 목록을 **브라우저에서(CSR)** 불러와 보
 
 ### 품질 확인
 
-- 테스트: 단위 80개(Vitest) · E2E 27개(Playwright, 접근성 axe·레이아웃 밀림 포함) · import 경계 규칙 24개 — `npm run check:all`, `npm run verify:boundaries`
+- 테스트: 단위 83개(Vitest) · E2E 28개(Playwright, 접근성 axe·레이아웃 밀림 포함) · import 경계 규칙 24개 — `npm run check:all`, `npm run verify:boundaries`
 - Lighthouse(배포본, 12/19): **데스크톱** 성능 99 · 접근성 96 · 권장사항 100 · SEO 100 / **모바일** 성능 90(느린 4G 가정, LCP 3.3초 — 렌더링을 막는 CSS 19KB) · CLS 0. 접근성 감점은 아래 색 대비 한 항목.
 
 ### 범위와 한계
@@ -92,9 +92,9 @@ npm run dev        # http://localhost:3000
 ```
 src/
   app/                                # 라우팅만 — 페이지는 조립만 하고 로직이 없다
-    layout.tsx                        #   폰트, Header·Footer, Providers
+    layout.tsx                        #   폰트, Header·Footer·Toaster, Providers
+                                      #     (Header가 비워 둔 장바구니 자리에 CartLink를 넣는 조립)
     providers.tsx                     #   TanStack Query 클라이언트
-    layout.tsx  (위)                  #   Header의 장바구니 자리에 CartLink를 넣는다(조립)
     page.tsx                          #   스토어: HeroBanner + <Suspense> TextbookCatalog
     textbooks/[id]/                   #   상세: <Suspense> + TextbookDetailWithCart
                                       #     (상세가 비워 둔 "장바구니 담기" 자리에 cart의 버튼을 넣는 조립)

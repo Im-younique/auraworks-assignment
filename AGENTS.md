@@ -1,4 +1,6 @@
-# 에이전트 작업 지침
+# AI 코딩 도구용 안내
+
+> Claude Code 등 AI 도구가 이 저장소에서 작업할 때 읽는 파일. Next.js 16은 학습 데이터와 API가 달라 설치된 문서를 먼저 보게 한다(AI 사용 내역은 [docs/AI_LOG.md](docs/AI_LOG.md)).
 
 <!-- BEGIN:nextjs-agent-rules -->
 

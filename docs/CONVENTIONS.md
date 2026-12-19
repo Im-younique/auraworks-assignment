@@ -27,7 +27,7 @@
 ## 3. React·Next.js
 
 - `app/`의 `page.tsx`·`layout.tsx`는 서버 컴포넌트로 두고 조립만. 상태·조회가 필요한 곳만 `'use client'`.
-- 교재 데이터는 **클라이언트에서 조회**(과제 A4). 서버 컴포넌트에서 fetch하지 않는다.
+- 교재 데이터는 **클라이언트에서 조회**(과제 요구사항). 서버 컴포넌트에서 fetch하지 않는다.
 - `useSearchParams`를 쓰는 컴포넌트는 `<Suspense>` 안에(없으면 빌드 실패 — Next 16 문서).
 - 서버 데이터는 TanStack Query, 조회 조건은 URL. `useState`로 서버 데이터를 복사하지 않는다.
 - `useEffect`는 외부 시스템 동기화에만. 리스트 `key`는 데이터 `id`(자리표시자만 예외, 이유 주석).
