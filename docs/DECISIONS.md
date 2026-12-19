@@ -50,6 +50,15 @@
 - **상세 `/textbooks/abc`는 200 + "찾을 수 없음"**: CSR이라 서버는 교재 존재 여부를 모른다. 숫자 형식만 서버에서 검사해 404를 낼 수는 있지만, 없는 숫자 id는 어차피 200이라 일관성이 없어 그대로 둠.
 - **파비콘·OG**: `app/icon.svg`, `app/opengraph-image.png`(실제 화면 캡처) 파일 규칙. `metadataBase`는 Vercel 프로덕션에서 `VERCEL_PROJECT_PRODUCTION_URL`로 자동 설정되어 따로 두지 않음.
 
+## 헤더·준비 중·장바구니 (12/19)
+
+- **화면이 없는 메뉴·버튼 → 공용 "준비 중" 페이지**: 메뉴마다 자기 주소(`/ai-omr-work`, `/challenge`, `/about`, `/mypage`, `/order`)를 두어 헤더가 현재 메뉴를 표시하게 하고, 내용은 공용 `ComingSoon` 하나("홈으로 이동"으로 시안 화면 복귀). 주소 하나(`/coming-soon`)로 모으면 헤더가 어떤 메뉴인지 알 수 없다. 라우트 그룹 `(coming-soon)`으로 묶어 URL에는 영향 없음.
+- **헤더 현재 위치**: 주소가 같으면 `aria-current="page"`, 스토어 안의 하위 화면(교재 상세)은 `"true"`. `cacheComponents`에서 `usePathname`은 동적 경로에서 Suspense가 필요 — fallback은 스토어 활성 모양(그 자리는 상세에서만 보임).
+- **알림**: 과제 범위 밖이라 고정 더미 알림 1개를 여닫는 창(공개/숨김 패턴: `aria-expanded`·`aria-controls`, Esc·바깥 클릭으로 닫힘). 배지는 시안 값 "1".
+- **장바구니**: 로그인·주문 서버가 없어 브라우저 localStorage에 저장. 담는 순간의 교재명·표지·판매가를 함께 저장(가격 변경은 주문 단계에서 다시 확인한다는 전제). React와는 `useSyncExternalStore`로 연결 — 서버 스냅샷은 `null`("아직 모름")이라 첫 HTML에 "비어 있음"을 잘못 보여 주지 않는다. 다른 탭의 변경은 `storage` 이벤트로 반영. 배지는 담긴 교재 종류 수(시안 "1"과 다름, 비어 있으면 숨김).
+- **기능끼리 잇는 방법**: `textbooks`와 `cart`는 서로 import하지 않는다(린트로 강제). 상세는 "장바구니 담기" 자리(render prop), 헤더(shared)는 장바구니 아이콘 자리(slot)만 비워 두고 라우트가 채운다. 함수를 넘겨야 하는 상세 쪽은 서버 컴포넌트(page.tsx)가 못 하므로 라우트 폴더의 클라이언트 컴포넌트(`TextbookDetailWithCart`)에서 조립. 버린 대안: cart가 textbooks 타입을 import(기능 간 결합), 장바구니를 shared에 둠(도메인 기능이 공용 층으로 섞임).
+- 함께 쓰게 된 수량 조절(QuantityStepper·quantity)과 가격 표기(formatPrice)는 `shared`로 올렸다.
+
 ## 독립 검증에서 고친 것 (12/19)
 
 다른 에이전트 2개(제3자 관점 평가·적대적 코드 리뷰)에게 결론을 알려 주지 않고 검증시킨 결과 중 재현된 것.
