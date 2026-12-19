@@ -34,6 +34,11 @@ describe('parseCatalogParams', () => {
   it('검색어는 최대 50자', () => {
     expect(parse(`q=${'가'.repeat(80)}`).keyword).toHaveLength(50)
   })
+
+  it('50자로 자를 때 이모지를 반으로 쪼개지 않는다', () => {
+    const keyword = parse(`q=${encodeURIComponent('a'.repeat(49) + '😀😀')}`).keyword
+    expect(keyword).toBe('a'.repeat(49) + '😀')
+  })
 })
 
 describe('toCatalogSearch', () => {

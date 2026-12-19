@@ -6,7 +6,10 @@ export const KEYWORD_MAX_LENGTH = 50
 type ReadableParams = { get: (name: string) => string | null }
 
 export const parseCatalogParams = (params: ReadableParams): CatalogQuery => {
-  const keyword = (params.get('q') ?? '').trim().slice(0, KEYWORD_MAX_LENGTH)
+  // 글자(코드 포인트) 단위로 자른다 — slice는 이모지 같은 두 칸짜리 글자를 반으로 쪼갠다
+  const keyword = Array.from((params.get('q') ?? '').trim())
+    .slice(0, KEYWORD_MAX_LENGTH)
+    .join('')
   const type = params.get('type')
   const page = Number(params.get('page'))
 
