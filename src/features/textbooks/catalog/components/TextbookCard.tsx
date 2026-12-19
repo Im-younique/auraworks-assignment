@@ -33,7 +33,7 @@ const TextbookCard = ({ textbook, isPriority = false }: TextbookCardProps) => {
       </div>
 
       <p className="mt-1.5 leading-6 text-muted">{SALE_TYPE_LABEL[saleType]}</p>
-      <h3 className="mt-0.5 leading-6 font-medium">
+      <h3 className="mt-0.5 leading-6 font-medium break-keep">
         {/* 링크 영역을 카드 크기로 넓혀(after:inset-0) 카드 전체를 누를 수 있게 */}
         <Link
           href={`/textbooks/${id}`}

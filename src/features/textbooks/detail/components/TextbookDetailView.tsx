@@ -65,7 +65,7 @@ const TextbookDetailView = ({ textbook }: TextbookDetailViewProps) => {
           <p className="inline-block rounded-sm bg-primary/10 px-2.5 py-1 text-sm font-semibold text-primary">
             {saleTypeLabel}
           </p>
-          <h1 className="mt-3 text-4xl font-bold">{title}</h1>
+          <h1 className="mt-3 text-4xl font-bold break-keep">{title}</h1>
           {subtitle && <p className="mt-3 text-lg text-icon">{subtitle}</p>}
 
           <div className="mt-5">
