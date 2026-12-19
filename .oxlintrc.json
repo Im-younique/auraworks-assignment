@@ -127,19 +127,19 @@
       }
     },
     {
-      "files": ["src/features/banner/**"],
+      "files": ["src/features/**"],
       "rules": {
         "eslint/no-restricted-imports": [
           "error",
           {
             "patterns": [
               {
-                "group": ["@/features/textbooks/*", "@/features/textbooks/**", "**/textbooks/**"],
-                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+                "group": ["@/features/*", "@/features/**"],
+                "message": "기능 안에서는 @/features 별칭을 쓰지 않는다 — 같은 기능은 상대 경로로, 다른 기능은 import하지 않는다(잇는 일은 app이)."
               },
               {
-                "group": ["@/features/cart/*", "@/features/cart/**", "**/features/cart/**"],
-                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+                "group": ["../../**"],
+                "message": "상대 경로로 기능 폴더 밖으로 나가지 않는다(다른 기능 import 금지, 공통 코드는 shared로)."
               },
               {
                 "group": ["@/app/*", "@/app/**"],
@@ -159,64 +159,27 @@
       }
     },
     {
-      "files": ["src/features/cart/**"],
+      "files": ["src/features/textbooks/lib/**"],
       "rules": {
         "eslint/no-restricted-imports": [
           "error",
           {
             "patterns": [
               {
-                "group": ["@/features/textbooks/*", "@/features/textbooks/**", "**/textbooks/**"],
-                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+                "group": ["@/features/*", "@/features/**"],
+                "message": "기능 안에서는 @/features 별칭을 쓰지 않는다 — 같은 기능은 상대 경로로, 다른 기능은 import하지 않는다(잇는 일은 app이)."
               },
               {
-                "group": ["@/features/banner/*", "@/features/banner/**", "**/banner/**"],
-                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+                "group": ["../../**"],
+                "message": "상대 경로로 기능 폴더 밖으로 나가지 않는다(다른 기능 import 금지, 공통 코드는 shared로)."
               },
               {
-                "group": ["@/app/*", "@/app/**"],
-                "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
-              },
-              {
-                "group": ["@supabase/*"],
-                "message": "Supabase SDK는 shared/lib/supabase에서만 쓴다."
-              },
-              {
-                "group": ["@/shared/lib/supabase/*", "**/lib/supabase/*"],
-                "message": "Supabase 조회는 features/<기능>/api/에서만 한다."
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "files": ["src/features/textbooks/**"],
-      "rules": {
-        "eslint/no-restricted-imports": [
-          "error",
-          {
-            "patterns": [
-              {
-                "group": ["@/features/banner/*", "@/features/banner/**", "**/banner/**"],
-                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
-              },
-              {
-                "group": ["@/features/cart/*", "@/features/cart/**", "**/features/cart/**"],
-                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
-              },
-              {
-                "group": ["@/app/*", "@/app/**"],
-                "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
-              },
-              {
-                "group": [
-                  "@/features/textbooks/catalog/**",
-                  "@/features/textbooks/detail/**",
-                  "**/catalog/**",
-                  "**/detail/**"
-                ],
+                "group": ["../catalog/**", "../detail/**"],
                 "message": "textbooks 루트(types·api·lib)는 catalog·detail에 의존하지 않는다."
+              },
+              {
+                "group": ["@/app/*", "@/app/**"],
+                "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
               },
               {
                 "group": ["@supabase/*"],
@@ -239,25 +202,20 @@
           {
             "patterns": [
               {
-                "group": ["@/features/banner/*", "@/features/banner/**", "**/banner/**"],
-                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+                "group": ["@/features/*", "@/features/**"],
+                "message": "기능 안에서는 @/features 별칭을 쓰지 않는다 — 같은 기능은 상대 경로로, 다른 기능은 import하지 않는다(잇는 일은 app이)."
               },
               {
-                "group": ["@/features/cart/*", "@/features/cart/**", "**/features/cart/**"],
-                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+                "group": ["../../**"],
+                "message": "상대 경로로 기능 폴더 밖으로 나가지 않는다(다른 기능 import 금지, 공통 코드는 shared로)."
+              },
+              {
+                "group": ["../catalog/**", "../detail/**"],
+                "message": "textbooks 루트(types·api·lib)는 catalog·detail에 의존하지 않는다."
               },
               {
                 "group": ["@/app/*", "@/app/**"],
                 "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
-              },
-              {
-                "group": [
-                  "@/features/textbooks/catalog/**",
-                  "@/features/textbooks/detail/**",
-                  "**/catalog/**",
-                  "**/detail/**"
-                ],
-                "message": "textbooks 루트(types·api·lib)는 catalog·detail에 의존하지 않는다."
               },
               {
                 "group": ["@supabase/*"],
@@ -276,20 +234,20 @@
           {
             "patterns": [
               {
-                "group": ["@/features/banner/*", "@/features/banner/**", "**/banner/**"],
-                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+                "group": ["@/features/*", "@/features/**"],
+                "message": "기능 안에서는 @/features 별칭을 쓰지 않는다 — 같은 기능은 상대 경로로, 다른 기능은 import하지 않는다(잇는 일은 app이)."
               },
               {
-                "group": ["@/features/cart/*", "@/features/cart/**", "**/features/cart/**"],
-                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+                "group": ["../../../**"],
+                "message": "상대 경로로 기능 폴더 밖으로 나가지 않는다(다른 기능 import 금지, 공통 코드는 shared로)."
+              },
+              {
+                "group": ["../../detail/**"],
+                "message": "textbooks의 catalog·detail은 서로 import하지 않는다(공통 코드는 textbooks 루트로)."
               },
               {
                 "group": ["@/app/*", "@/app/**"],
                 "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
-              },
-              {
-                "group": ["@/features/textbooks/detail/**", "**/detail/**"],
-                "message": "textbooks의 catalog·detail은 서로 import하지 않는다(공통 코드는 textbooks 루트로)."
               },
               {
                 "group": ["@supabase/*"],
@@ -312,20 +270,56 @@
           {
             "patterns": [
               {
-                "group": ["@/features/banner/*", "@/features/banner/**", "**/banner/**"],
-                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+                "group": ["@/features/*", "@/features/**"],
+                "message": "기능 안에서는 @/features 별칭을 쓰지 않는다 — 같은 기능은 상대 경로로, 다른 기능은 import하지 않는다(잇는 일은 app이)."
               },
               {
-                "group": ["@/features/cart/*", "@/features/cart/**", "**/features/cart/**"],
-                "message": "기능끼리는 서로 import하지 않는다(공통 코드는 shared로)."
+                "group": ["../../../**"],
+                "message": "상대 경로로 기능 폴더 밖으로 나가지 않는다(다른 기능 import 금지, 공통 코드는 shared로)."
+              },
+              {
+                "group": ["../../catalog/**"],
+                "message": "textbooks의 catalog·detail은 서로 import하지 않는다(공통 코드는 textbooks 루트로)."
               },
               {
                 "group": ["@/app/*", "@/app/**"],
                 "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
               },
               {
-                "group": ["@/features/textbooks/catalog/**", "**/catalog/**"],
-                "message": "textbooks의 catalog·detail은 서로 import하지 않는다(공통 코드는 textbooks 루트로)."
+                "group": ["@supabase/*"],
+                "message": "Supabase SDK는 shared/lib/supabase에서만 쓴다."
+              },
+              {
+                "group": ["@/shared/lib/supabase/*", "**/lib/supabase/*"],
+                "message": "Supabase 조회는 features/<기능>/api/에서만 한다."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/*/*.ts", "src/features/*/*.tsx"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/features/*", "@/features/**"],
+                "message": "기능 안에서는 @/features 별칭을 쓰지 않는다 — 같은 기능은 상대 경로로, 다른 기능은 import하지 않는다(잇는 일은 app이)."
+              },
+              {
+                "group": ["../**"],
+                "message": "상대 경로로 기능 폴더 밖으로 나가지 않는다(다른 기능 import 금지, 공통 코드는 shared로)."
+              },
+              {
+                "group": ["./*/**"],
+                "message": "기능 루트 파일(types 등)은 같은 루트의 파일만 import한다(하위 폴더가 루트에 의존한다)."
+              },
+              {
+                "group": ["@/app/*", "@/app/**"],
+                "message": "app(라우트)은 조립만 한다 — 다른 계층이 app을 import하지 않는다."
               },
               {
                 "group": ["@supabase/*"],
