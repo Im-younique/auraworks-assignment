@@ -90,6 +90,8 @@ test.describe('스토어 목록', () => {
     await page.getByRole('button', { name: '검색어 지우기' }).click()
     await expect(search).toHaveValue('')
     await expect(cards(page)).toHaveCount(12)
+    // 지우기 버튼이 사라져도 키보드 포커스는 검색창으로
+    await expect(search).toBeFocused()
   })
 
   test('결과 없음: 안내와 전체 보기', async ({ page }) => {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 
 import { CloseIcon, SearchIcon } from '@/shared/ui/icons'
 
@@ -15,6 +15,7 @@ type SearchFormProps = {
 const SearchForm = ({ keyword, onSearch }: SearchFormProps) => {
   const [text, setText] = useState(keyword)
   const [syncedKeyword, setSyncedKeyword] = useState(keyword)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   // URL의 검색어가 밖에서 바뀌면(뒤로가기·초기화) 입력창도 맞춘다 — 렌더 중 상태 조정 패턴
   if (keyword !== syncedKeyword) {
@@ -29,6 +30,8 @@ const SearchForm = ({ keyword, onSearch }: SearchFormProps) => {
 
   const handleClear = () => {
     setText('')
+    // 지우기 버튼은 글자가 없으면 사라지므로, 포커스가 페이지 맨 앞으로 튀지 않게 검색창으로 옮긴다
+    inputRef.current?.focus()
     if (keyword) onSearch('')
   }
 
@@ -43,6 +46,7 @@ const SearchForm = ({ keyword, onSearch }: SearchFormProps) => {
           교재명 검색
         </label>
         <input
+          ref={inputRef}
           id="textbook-search"
           type="search"
           value={text}
