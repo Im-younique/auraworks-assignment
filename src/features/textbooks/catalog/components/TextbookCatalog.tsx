@@ -6,7 +6,7 @@ import { getTotalPages } from '@/shared/lib/pagination'
 import Pagination from '@/shared/ui/Pagination'
 import StatusMessage from '@/shared/ui/StatusMessage'
 
-import { PAGE_SIZE } from '../../api/textbooks'
+import { PAGE_SIZE } from '../../constants'
 import { useCatalogParams } from '../hooks/useCatalogParams'
 import { useTextbooks } from '../hooks/useTextbooks'
 import SaleTypeTabs from './SaleTypeTabs'
