@@ -13,7 +13,7 @@ export const parseCatalogParams = (params: ReadableParams): CatalogQuery => {
   return {
     keyword,
     saleType: isSaleType(type) ? type : null,
-    page: Number.isInteger(page) && page >= 1 ? page : 1,
+    page: Number.isSafeInteger(page) && page >= 1 ? page : 1,
   }
 }
 

@@ -23,6 +23,9 @@ describe('parseCatalogParams', () => {
     { search: 'page=-3', field: 'page', expected: 1 },
     { search: 'page=1.5', field: 'page', expected: 1 },
     { search: 'page=abc', field: 'page', expected: 1 },
+    // 지수 표기·안전 범위 밖 정수: 요청 offset이 1.2e+21처럼 나가 Supabase가 첫 페이지를 돌려준다
+    { search: 'page=1e21', field: 'page', expected: 1 },
+    { search: 'page=9007199254740993', field: 'page', expected: 1 },
     { search: 'q=%20%20kice%20', field: 'keyword', expected: 'kice' },
   ])('잘못된 값 $search → $field = $expected', ({ search, field, expected }) => {
     expect(parse(search)).toMatchObject({ [field]: expected })
