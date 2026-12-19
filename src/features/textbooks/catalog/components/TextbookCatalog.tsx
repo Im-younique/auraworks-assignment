@@ -23,7 +23,7 @@ const TextbookCatalog = () => {
 
   const isOutOfRange = data?.isOutOfRange ?? false
 
-  // 마지막 페이지보다 뒤(URL을 직접 고친 경우 등)는 Supabase가 전체 개수를 주지 않아(416)
+  // 마지막 페이지보다 뒤(URL을 직접 고친 경우 등)는 416 응답이 오고 supabase-js가 전체 개수를 넘겨주지 않아
   // "없는 페이지"인지 "결과 없음"인지 알 수 없다 → 1페이지로 바꿔 다시 조회한다.
   // 이동 후 새 조회를 기다리는 동안(이전 결과를 placeholder로 보여 주는 동안)에는 다시 이동하지 않는다.
   const shouldResetPage = isOutOfRange && !isPlaceholderData

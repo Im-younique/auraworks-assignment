@@ -18,10 +18,10 @@
 
 - 구조는 README "폴더 구조". 의존 방향 `app → features → shared`, 기능끼리 import 금지. 기능 안의 화면 폴더(`textbooks/catalog`·`detail`)끼리도 import 금지 — 둘이 함께 쓰는 것은 기능 루트로 올린다.
 - 데이터 접근(Supabase)은 `features/<기능>/api/`에만. 컴포넌트에서 클라이언트를 직접 부르지 않는다.
-- 위 규칙은 `.oxlintrc.json` `overrides`의 `no-restricted-imports`가 강제한다. 기능 안에서는 **같은 기능은 상대 경로, `@/features/…` 별칭은 쓰지 않는다** — 그래서 규칙에 기능 이름이 없고, **새 기능 폴더는 설정을 고치지 않아도** 같은 경계가 적용된다. 기능 안에 한 단계 더 깊은 폴더(예: `textbooks/catalog`)를 두면 그 폴더용 override(올라갈 수 있는 단계 수)를 추가한다. override는 같은 파일에 여러 개가 맞으면 뒤의 것이 규칙을 통째로 덮어쓰므로, 넓은 범위 → 좁은 범위 순서로 두고 영역마다 금지 목록 전체를 적는다. 고친 뒤 `npm run verify:boundaries`.
+- 위 규칙은 `.oxlintrc.json` `overrides`의 `no-restricted-imports`가 강제한다. **상위 폴더로 가는 상대 경로(`..`) 금지** — 같은 폴더는 `./`, 그 밖은 `@/` 별칭. 그래서 규칙이 폴더 깊이와 무관하다. **새 기능 폴더를 만들면** "기능별 규칙"에 `feature(이름)` 블록 하나를 추가한다(기존 블록은 그대로). 추가하지 않으면 기본 규칙이 `@/features` 전체를 막아 바로 드러난다. 주의: ① override는 같은 파일에 여러 개가 맞으면 뒤의 것이 규칙을 통째로 덮어쓰므로 넓은 범위 → 좁은 범위 순서로 두고 영역마다 금지 목록 전체를 적는다 ② oxlint는 부정(`!`) 패턴에 걸리면 그 뒤 패턴을 보지 않으므로, `!`가 있는 그룹은 맨 뒤에 둔다. 고친 뒤 `npm run verify:boundaries`.
 - 파일 하나에 책임 하나. 컴포넌트는 **화살표 함수 + default export**, 훅·유틸·타입은 named export. 예외: `shared/ui/icons.tsx`(아이콘 묶음).
 - 이름: 컴포넌트 `PascalCase`, 훅 `useXxx`, 불리언 `is/has/can`, 상수 `UPPER_SNAKE_CASE`, 핸들러 props `onXxx`·내부 `handleXxx`.
-- import는 `@/` 별칭(같은 기능 안은 상대 경로).
+- import는 `@/` 별칭. 상대 경로는 같은 폴더(`./`)만.
 - 테스트는 대상 옆 `*.test.ts`.
 
 ## 3. React·Next.js
