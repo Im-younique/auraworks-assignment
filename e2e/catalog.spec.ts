@@ -107,6 +107,18 @@ test.describe('스토어 목록', () => {
     await expect(page.getByRole('searchbox', { name: '교재명 검색' })).toHaveValue('')
   })
 
+  // PostgREST는 패턴의 `*`를 `%`처럼 쓴다 — 이스케이프하지 않으면 `*` 검색이 전체 목록이 된다
+  for (const keyword of ['*', '%', '_']) {
+    test(`특수 문자 검색 "${keyword}": 글자 그대로 찾는다(와일드카드 아님)`, async ({ page }) => {
+      await mockSupabase(page)
+      await page.goto(`/?q=${encodeURIComponent(keyword)}`)
+
+      await expect(catalog(page).getByRole('status')).toContainText(
+        `‘${keyword}’에 해당하는 교재가 없습니다`,
+      )
+    })
+  }
+
   test('없는 페이지: 첫 페이지로 안내', async ({ page }) => {
     await mockSupabase(page)
     await page.goto('/?page=99')

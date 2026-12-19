@@ -19,8 +19,9 @@ const DETAIL_COLUMNS = `${LIST_COLUMNS}, subject, subtitle, description`
 // 범위를 벗어난 페이지(예: 마지막 페이지보다 큰 page)를 요청했을 때 PostgREST 오류 코드
 const RANGE_NOT_SATISFIABLE = 'PGRST103'
 
-// LIKE 패턴의 특수 문자(%, _, \)를 글자 그대로 검색하도록 이스케이프
-export const escapeLikePattern = (keyword: string) => keyword.replace(/[\\%_]/g, '\\$&')
+// LIKE 패턴의 특수 문자를 글자 그대로 검색하도록 이스케이프.
+// PostgREST는 `*`도 `%`처럼 쓰므로(URL에 %를 쓰기 번거로워서) 함께 이스케이프한다.
+export const escapeLikePattern = (keyword: string) => keyword.replace(/[\\%_*]/g, '\\$&')
 
 // 외부(DB)에서 온 값은 형태를 확인하고 쓴다. 형태가 다른 행은 화면에서 뺀다.
 const toTextbook = (row: Record<string, unknown>): Textbook | null => {

@@ -39,17 +39,29 @@ const CORS_HEADERS = {
   'access-control-expose-headers': 'content-range',
 }
 
+// PostgREST ilike 패턴 → 정규식. 실제처럼 `%`와 `*`는 아무 글자 여러 개, `_`는 한 글자,
+// `\`는 다음 글자를 글자 그대로. (예전에는 `%`를 지우고 includes로 비교해 와일드카드 버그를 못 잡았다)
+const likeToRegExp = (pattern: string) => {
+  let source = ''
+  for (let index = 0; index < pattern.length; index += 1) {
+    const char = pattern[index]
+    if (char === '\\') {
+      index += 1
+      source += (pattern[index] ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    } else if (char === '%' || char === '*') source += '.*'
+    else if (char === '_') source += '.'
+    else source += char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  }
+  return new RegExp(`^${source}$`, 'is')
+}
+
 const filterRows = (rows: MockTextbookRow[], url: URL) => {
   const title = url.searchParams.get('title') // "ilike.%시즌7%"
   const saleType = url.searchParams.get('sale_type') // "eq.pass"
   const id = url.searchParams.get('id') // "eq.30" (상세 단건 조회)
   return rows.filter((row) => {
     if (title) {
-      const keyword = title
-        .replace(/^ilike\./, '')
-        .replaceAll('%', '')
-        .replaceAll('\\', '')
-      if (!row.title.toLowerCase().includes(keyword.toLowerCase())) return false
+      if (!likeToRegExp(title.replace(/^ilike\./, '')).test(row.title)) return false
     }
     if (saleType && row.sale_type !== saleType.replace(/^eq\./, '')) return false
     if (id && String(row.id) !== id.replace(/^eq\./, '')) return false
