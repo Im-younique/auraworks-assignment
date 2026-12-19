@@ -43,8 +43,12 @@ test.describe('장바구니', () => {
     await page.reload()
     await expect(quantity).toHaveValue('3')
 
-    await page.getByRole('button', { name: '2026 Hidden Kice 시즌7 삭제' }).click()
+    await page.getByRole('button', { name: '2026 Hidden Kice 시즌7 삭제' }).focus()
+    await page.keyboard.press('Enter')
     await expect(page.getByText('장바구니가 비어 있습니다')).toBeVisible()
+    // 삭제한 버튼이 사라져도 포커스가 body로 빠지지 않고, 삭제 사실을 알린다
+    await expect(page.getByRole('heading', { level: 1, name: '장바구니' })).toBeFocused()
+    await expect(page.getByTestId('toast')).toContainText('장바구니에서 뺐습니다')
     await expect(cartLink).toHaveAccessibleName('장바구니')
 
     await page.getByRole('link', { name: '교재 보러 가기' }).click()

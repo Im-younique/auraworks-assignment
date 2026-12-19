@@ -2,8 +2,10 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { useRef } from 'react'
 
 import { formatPrice } from '@/shared/lib/formatPrice'
+import { showToast } from '@/shared/lib/toast'
 import QuantityStepper from '@/shared/ui/QuantityStepper'
 
 import { useCart } from '@/features/cart/hooks/useCart'
@@ -14,10 +16,20 @@ const linkButtonClass =
 
 const CartView = () => {
   const { items, setQuantity, remove } = useCart()
+  const headingRef = useRef<HTMLHeadingElement>(null)
+
+  // 누른 삭제 버튼이 행과 함께 사라지므로 포커스를 제목으로 옮기고, 무엇을 뺐는지 알린다
+  const handleRemove = (textbookId: number, title: string) => {
+    remove(textbookId)
+    headingRef.current?.focus()
+    showToast({ message: `${title}을(를) 장바구니에서 뺐습니다` })
+  }
 
   return (
     <div className="mx-auto max-w-content px-5 pt-10 md:px-10 xl:px-0">
-      <h1 className="text-3xl font-bold">장바구니</h1>
+      <h1 ref={headingRef} tabIndex={-1} className="text-3xl font-bold outline-none">
+        장바구니
+      </h1>
 
       {items === null ? (
         // 브라우저 저장소를 읽기 전(서버가 보낸 첫 HTML) — 비어 있다고 잘못 보여 주지 않는다
@@ -71,7 +83,7 @@ const CartView = () => {
                   </p>
                   <button
                     type="button"
-                    onClick={() => remove(textbookId)}
+                    onClick={() => handleRemove(textbookId, title)}
                     aria-label={`${title} 삭제`}
                     className="col-start-2 row-start-1 self-start justify-self-end rounded-sm text-sm whitespace-nowrap text-muted underline hover:text-ink-strong focus-visible:outline-2 focus-visible:outline-primary sm:col-start-4 sm:self-center"
                   >
