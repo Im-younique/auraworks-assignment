@@ -1,0 +1,35 @@
+-- 더미 교재 30개 (12개씩 3페이지). schema.sql 실행 후 실행.
+-- created_at을 1시간씩 차이 나게 넣어 최신순 정렬 결과가 항상 같다 — 첫 줄이 목록 맨 앞.
+-- 다시 넣을 때: truncate public.textbooks restart identity;
+
+insert into public.textbooks (title, sale_type, price, sale_price, cover_image_url, subject, subtitle, description, created_at) values
+  ('2026 Hidden Kice 시즌7', 'single', 40000, null, '/images/cover-single.webp', '수학', '2026학년도 수능 대비 수학 실전 모의고사', '시간을 재고 한 회를 끝까지 풀어보세요. 채점 후 오답을 정리하며 실전 감각을 점검할 수 있습니다.', now() - interval '0 hours'),
+  ('2026 Hidden Kice 시즌7', 'pass', 76000, 64800, '/images/cover-pass.webp', '수학', '2026학년도 수능 대비 수학 실전 모의고사 5회분 묶음', '시즌7 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '1 hours'),
+  ('2026 Hidden Kice 시즌7', 'pass', 76000, 64800, '/images/cover-pass.webp', '수학', '2026학년도 수능 대비 수학 실전 모의고사 5회분 묶음', '시즌7 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '2 hours'),
+  ('2026 Hidden Kice 시즌7', 'pass', 76000, 64800, '/images/cover-pass.webp', '수학', '2026학년도 수능 대비 수학 실전 모의고사 5회분 묶음', '시즌7 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '3 hours'),
+  ('2026 Hidden Kice 시즌6', 'pass', 76000, 64800, '/images/cover-pass.webp', '수학', '2026학년도 수능 대비 수학 실전 모의고사 5회분 묶음', '시즌6 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '4 hours'),
+  ('2026 Hidden Kice 시즌6', 'pass', 76000, 64800, '/images/cover-pass.webp', '수학', '2026학년도 수능 대비 수학 실전 모의고사 5회분 묶음', '시즌6 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '5 hours'),
+  ('2026 Hidden Kice 시즌6', 'single', 40000, null, '/images/cover-single.webp', '수학', '2026학년도 수능 대비 수학 실전 모의고사', '시간을 재고 한 회를 끝까지 풀어보세요. 채점 후 오답을 정리하며 실전 감각을 점검할 수 있습니다.', now() - interval '6 hours'),
+  ('2026 Hidden Kice 시즌6', 'pass', 76000, 64800, '/images/cover-pass.webp', '수학', '2026학년도 수능 대비 수학 실전 모의고사 5회분 묶음', '시즌6 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '7 hours'),
+  ('2026 Hidden Kice 시즌5', 'single', 40000, null, '/images/cover-single.webp', '수학', '2026학년도 수능 대비 수학 실전 모의고사', '시간을 재고 한 회를 끝까지 풀어보세요. 채점 후 오답을 정리하며 실전 감각을 점검할 수 있습니다.', now() - interval '8 hours'),
+  ('2026 Hidden Kice 시즌5', 'pass', 76000, 64800, '/images/cover-pass.webp', '수학', '2026학년도 수능 대비 수학 실전 모의고사 5회분 묶음', '시즌5 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '9 hours'),
+  ('2026 Hidden Kice 시즌5', 'pass', 76000, 64800, '/images/cover-pass.webp', '수학', '2026학년도 수능 대비 수학 실전 모의고사 5회분 묶음', '시즌5 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '10 hours'),
+  ('2026 Hidden Kice 시즌5', 'pass', 76000, 64800, '/images/cover-pass.webp', '수학', '2026학년도 수능 대비 수학 실전 모의고사 5회분 묶음', '시즌5 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '11 hours'),
+  ('2026 Hidden Kice 시즌4 수학', 'single', 38000, 34200, '/images/cover-single.webp', '수학', '2026학년도 수능 대비 수학 실전 모의고사', '시간을 재고 한 회를 끝까지 풀어보세요. 채점 후 오답을 정리하며 실전 감각을 점검할 수 있습니다.', now() - interval '12 hours'),
+  ('2026 Hidden Kice 시즌4 국어 패스', 'pass', 76000, null, '/images/cover-pass.webp', '국어', '2026학년도 수능 대비 국어 실전 모의고사 5회분 묶음', '시즌4 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '13 hours'),
+  ('2026 Hidden Kice 시즌4 영어 패스', 'pass', 76000, 64800, '/images/cover-pass.webp', '영어', '2026학년도 수능 대비 영어 실전 모의고사 5회분 묶음', '시즌4 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '14 hours'),
+  ('2026 Hidden Kice 시즌4 물리학', 'single', 40000, null, '/images/cover-single.webp', '물리학', '2026학년도 수능 대비 물리학 실전 모의고사', '시간을 재고 한 회를 끝까지 풀어보세요. 채점 후 오답을 정리하며 실전 감각을 점검할 수 있습니다.', now() - interval '15 hours'),
+  ('2026 Hidden Kice 시즌3 화학 패스', 'pass', 76000, 64800, '/images/cover-pass.webp', '화학', '2026학년도 수능 대비 화학 실전 모의고사 5회분 묶음', '시즌3 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '16 hours'),
+  ('2026 Hidden Kice 시즌3 생명과학 패스', 'pass', 76000, 72200, '/images/cover-pass.webp', '생명과학', '2026학년도 수능 대비 생명과학 실전 모의고사 5회분 묶음', '시즌3 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '17 hours'),
+  ('2026 Hidden Kice 시즌3 수학', 'single', 35000, null, '/images/cover-single.webp', '수학', '2026학년도 수능 대비 수학 실전 모의고사', '시간을 재고 한 회를 끝까지 풀어보세요. 채점 후 오답을 정리하며 실전 감각을 점검할 수 있습니다.', now() - interval '18 hours'),
+  ('2026 Hidden Kice 시즌3 국어 패스', 'pass', 98000, 83300, '/images/cover-pass.webp', '국어', '2026학년도 수능 대비 국어 실전 모의고사 5회분 묶음', '시즌3 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '19 hours'),
+  ('2026 Hidden Kice 시즌2 영어 패스', 'pass', 76000, null, '/images/cover-pass.webp', '영어', '2026학년도 수능 대비 영어 실전 모의고사 5회분 묶음', '시즌2 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '20 hours'),
+  ('2026 Hidden Kice 시즌2 물리학', 'single', 40000, null, '/images/cover-single.webp', '물리학', '2026학년도 수능 대비 물리학 실전 모의고사', '시간을 재고 한 회를 끝까지 풀어보세요. 채점 후 오답을 정리하며 실전 감각을 점검할 수 있습니다.', now() - interval '21 hours'),
+  ('2026 Hidden Kice 시즌2 화학 패스', 'pass', 76000, 64800, '/images/cover-pass.webp', '화학', '2026학년도 수능 대비 화학 실전 모의고사 5회분 묶음', '시즌2 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '22 hours'),
+  ('2026 Hidden Kice 시즌2 생명과학 패스', 'pass', 76000, 64800, '/images/cover-pass.webp', '생명과학', '2026학년도 수능 대비 생명과학 실전 모의고사 5회분 묶음', '시즌2 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '23 hours'),
+  ('2026 Hidden Kice 시즌1 수학', 'single', 42000, null, '/images/cover-single.webp', '수학', '2026학년도 수능 대비 수학 실전 모의고사', '시간을 재고 한 회를 끝까지 풀어보세요. 채점 후 오답을 정리하며 실전 감각을 점검할 수 있습니다.', now() - interval '24 hours'),
+  ('2026 Hidden Kice 시즌1 국어 패스', 'pass', 68000, 57800, '/images/cover-pass.webp', '국어', '2026학년도 수능 대비 국어 실전 모의고사 5회분 묶음', '시즌1 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '25 hours'),
+  ('2026 Hidden Kice 시즌1 영어 패스', 'pass', 98000, 83300, '/images/cover-pass.webp', '영어', '2026학년도 수능 대비 영어 실전 모의고사 5회분 묶음', '시즌1 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '26 hours'),
+  ('2026 Hidden Kice 시즌1 물리학', 'single', 38000, 34200, '/images/cover-single.webp', '물리학', '2026학년도 수능 대비 물리학 실전 모의고사', '시간을 재고 한 회를 끝까지 풀어보세요. 채점 후 오답을 정리하며 실전 감각을 점검할 수 있습니다.', now() - interval '27 hours'),
+  ('2026 Hidden Kice 시즌7 화학 패스', 'pass', 76000, 64800, '/images/cover-pass.webp', '화학', '2026학년도 수능 대비 화학 실전 모의고사 5회분 묶음', '시즌7 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '28 hours'),
+  ('2026 Hidden Kice 시즌6 생명과학 패스', 'pass', 76000, 64800, '/images/cover-pass.webp', '생명과학', '2026학년도 수능 대비 생명과학 실전 모의고사 5회분 묶음', '시즌6 모의고사 5권을 한 번에. 회차별 난이도를 올려 가며 실전 감각을 완성합니다.', now() - interval '29 hours');
