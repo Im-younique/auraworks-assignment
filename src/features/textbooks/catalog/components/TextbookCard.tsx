@@ -6,10 +6,11 @@ import { SALE_TYPE_LABEL, type Textbook } from '../../types'
 
 type TextbookCardProps = {
   textbook: Textbook
-  isPriority?: boolean
+  // 첫 줄 카드: 화면에 바로 보이므로 지연 로딩하지 않고 먼저 받는다
+  isAboveFold?: boolean
 }
 
-const TextbookCard = ({ textbook, isPriority = false }: TextbookCardProps) => {
+const TextbookCard = ({ textbook, isAboveFold = false }: TextbookCardProps) => {
   const { id, title, saleType, price, salePrice, coverImageUrl } = textbook
   const { hasDiscount, finalPrice, originalPrice, discountRate } = getPriceDisplay(price, salePrice)
 
@@ -22,7 +23,9 @@ const TextbookCard = ({ textbook, isPriority = false }: TextbookCardProps) => {
             alt=""
             fill
             sizes="(min-width: 1280px) 250px, (min-width: 768px) 33vw, 50vw"
-            priority={isPriority}
+            // 목록은 브라우저에서 그려져(CSR) 첫 HTML에 미리 로드(preload)를 넣을 수 없다 — 대신 eager + 높은 우선순위
+            loading={isAboveFold ? 'eager' : 'lazy'}
+            fetchPriority={isAboveFold ? 'high' : 'auto'}
             className="object-contain p-1.5"
           />
         ) : (

@@ -77,7 +77,7 @@ const TextbookCatalog = () => {
         <TextbookGrid isBusy={isPlaceholderData}>
           {data.items.map((textbook, index) => (
             <li key={textbook.id}>
-              <TextbookCard textbook={textbook} isPriority={index < 4} />
+              <TextbookCard textbook={textbook} isAboveFold={index < 4} />
             </li>
           ))}
         </TextbookGrid>

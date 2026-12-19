@@ -19,7 +19,7 @@ const HeroBanner = () => {
           alt="히든카이스 2026 시즌7 교재 세 권"
           width={840}
           height={490}
-          priority
+          preload
           className="pointer-events-none absolute top-0 right-0 hidden h-full w-auto max-w-none xl:block"
         />
 

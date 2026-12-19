@@ -54,7 +54,8 @@ const TextbookDetailView = ({ textbook }: TextbookDetailViewProps) => {
               src={coverImageUrl}
               alt={`${title} 표지`}
               fill
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes="(min-width: 1024px) 600px, 100vw"
               className="object-contain p-6"
             />
