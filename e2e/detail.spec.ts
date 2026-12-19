@@ -22,6 +22,19 @@ test.describe('교재 상세 (후순위 화면)', () => {
     await expect(page.getByText('129,600원')).toBeVisible()
     await expect(page.getByRole('button', { name: '수량 줄이기' })).toBeEnabled()
 
+    // 직접 입력: 지우고 새로 입력할 수 있고, 칸을 벗어나면 1~99로 맞춘다
+    const quantityInput = page.getByRole('spinbutton', { name: '수량' })
+    await quantityInput.click()
+    await quantityInput.press('End')
+    await quantityInput.press('Backspace')
+    await expect(quantityInput).toHaveValue('')
+    await quantityInput.pressSequentially('5')
+    await expect(quantityInput).toHaveValue('5')
+    await expect(page.getByText('324,000원')).toBeVisible()
+    await quantityInput.fill('')
+    await quantityInput.blur()
+    await expect(quantityInput).toHaveValue('5')
+
     await expectNoA11yViolations(page)
 
     // 브레드크럼 "패스" → 패스 목록

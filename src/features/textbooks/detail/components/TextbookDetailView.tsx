@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { useState } from 'react'
 
 import { formatPrice, getPriceDisplay } from '../../lib/price'
-import { clampQuantity } from '../lib/quantity'
 import { SALE_TYPE_LABEL, type TextbookDetail } from '../../types'
 import QuantityStepper from './QuantityStepper'
 
@@ -92,10 +91,7 @@ const TextbookDetailView = ({ textbook }: TextbookDetailViewProps) => {
             <dd>주문 단계에서 확인</dd>
             <dt className="text-muted">수량</dt>
             <dd>
-              <QuantityStepper
-                value={quantity}
-                onChange={(next) => setQuantity(clampQuantity(next))}
-              />
+              <QuantityStepper value={quantity} onChange={setQuantity} />
             </dd>
           </dl>
 
