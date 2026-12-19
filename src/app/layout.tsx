@@ -9,9 +9,21 @@ import Header from '@/shared/layout/Header'
 
 import Providers from './providers'
 
+const SITE_NAME = '히든카이스 스토어'
+const DESCRIPTION = '상위권이 선택한 문제집, 히든카이스 교재 스토어'
+
+// og:image는 app/opengraph-image.png 파일 규칙으로 붙는다. 절대 주소의 기준(metadataBase)은
+// Vercel 프로덕션에서 VERCEL_PROJECT_PRODUCTION_URL로 자동 설정된다.
 export const metadata: Metadata = {
-  title: '히든카이스 스토어',
-  description: '상위권이 선택한 문제집, 히든카이스 교재 스토어',
+  title: SITE_NAME,
+  description: DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    locale: 'ko_KR',
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: DESCRIPTION,
+  },
 }
 
 const RootLayout = ({ children }: { children: ReactNode }) => {
