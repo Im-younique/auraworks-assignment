@@ -1,0 +1,130 @@
+import { expect, test, type Page } from '@playwright/test'
+
+import { expectNoA11yViolations } from './support/a11y'
+import { MOCK_TEXTBOOKS, mockSupabase } from './support/mockSupabase'
+
+const cards = (page: Page) => page.getByRole('region', { name: '교재 목록' }).getByRole('article')
+// 숫자 + 숨김 텍스트 "페이지" — 브라우저가 사이에 공백을 넣을 수 있다
+const pageButtonName = (number: number) => new RegExp(`^${number}\\s?페이지$`)
+const catalog = (page: Page) => page.getByRole('region', { name: '교재 목록' })
+const pagination = (page: Page) => page.getByRole('navigation', { name: '페이지 이동' })
+
+test.describe('스토어 목록', () => {
+  test('첫 화면: 브라우저에서 교재를 조회해 12개를 그린다(CSR)', async ({ page }) => {
+    const errors: string[] = []
+    page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
+    const { requests } = await mockSupabase(page)
+
+    await page.goto('/')
+
+    await expect(cards(page)).toHaveCount(12)
+    // 데이터는 서버 HTML이 아니라 브라우저의 Supabase 요청으로 들어온다
+    expect(requests.length).toBeGreaterThan(0)
+    expect(requests[0]?.searchParams.get('limit')).toBe('12')
+
+    const first = cards(page).first()
+    await expect(first).toContainText('단품')
+    await expect(first).toContainText('40,000원')
+    const second = cards(page).nth(1)
+    await expect(second).toContainText('76,000원')
+    await expect(second).toContainText('15%') // 76,000 → 64,800 = 14.7% 반올림
+    await expect(second).toContainText('64,800원')
+
+    await expect(pagination(page).getByRole('button', { name: pageButtonName(1) })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+    await expectNoA11yViolations(page)
+    expect(errors).toEqual([])
+  })
+
+  test('판매 유형 탭: 패스만 보고 URL에 남긴다', async ({ page }) => {
+    await mockSupabase(page)
+    await page.goto('/')
+    await expect(cards(page)).toHaveCount(12)
+
+    await page.getByRole('button', { name: '패스' }).click()
+
+    await expect(page).toHaveURL(/\?type=pass$/)
+    await expect(page.getByRole('button', { name: '패스' })).toHaveAttribute('aria-pressed', 'true')
+    for (const card of await cards(page).all()) await expect(card).toContainText('패스')
+
+    // 새로고침해도 같은 조건
+    await page.reload()
+    await expect(page.getByRole('button', { name: '패스' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  test('페이지 이동: 2·3페이지, 끝에서 다음 버튼 비활성, 뒤로가기', async ({ page }) => {
+    await mockSupabase(page)
+    await page.goto('/')
+    await expect(cards(page)).toHaveCount(12)
+
+    await expect(pagination(page).getByRole('button', { name: '이전 페이지' })).toBeDisabled()
+
+    await pagination(page)
+      .getByRole('button', { name: pageButtonName(3) })
+      .click()
+    await expect(page).toHaveURL(/\?page=3$/)
+    await expect(cards(page)).toHaveCount(MOCK_TEXTBOOKS.length - 24)
+    await expect(pagination(page).getByRole('button', { name: '다음 페이지' })).toBeDisabled()
+
+    await page.goBack()
+    await expect(page).toHaveURL(/\/$/)
+    await expect(cards(page)).toHaveCount(12)
+  })
+
+  test('검색: Enter로 조회, 결과가 1페이지뿐이면 페이지네이션을 숨긴다', async ({ page }) => {
+    await mockSupabase(page)
+    await page.goto('/')
+    await expect(cards(page)).toHaveCount(12)
+
+    const search = page.getByRole('searchbox', { name: '교재명 검색' })
+    await search.fill('시즌7')
+    await search.press('Enter')
+
+    await expect(page).toHaveURL(/\?q=%EC%8B%9C%EC%A6%8C7$/)
+    await expect(cards(page)).toHaveCount(4)
+    await expect(pagination(page)).toHaveCount(0)
+
+    // 지우기 버튼 → 전체 목록
+    await page.getByRole('button', { name: '검색어 지우기' }).click()
+    await expect(search).toHaveValue('')
+    await expect(cards(page)).toHaveCount(12)
+  })
+
+  test('결과 없음: 안내와 전체 보기', async ({ page }) => {
+    await mockSupabase(page)
+    await page.goto('/?q=없는교재')
+
+    await expect(catalog(page).getByRole('status')).toContainText(
+      '‘없는교재’에 해당하는 교재가 없습니다',
+    )
+    await expectNoA11yViolations(page)
+
+    await page.getByRole('button', { name: '전체 교재 보기' }).click()
+    await expect(page).toHaveURL(/\/$/)
+    await expect(cards(page)).toHaveCount(12)
+    await expect(page.getByRole('searchbox', { name: '교재명 검색' })).toHaveValue('')
+  })
+
+  test('없는 페이지: 첫 페이지로 안내', async ({ page }) => {
+    await mockSupabase(page)
+    await page.goto('/?page=99')
+
+    await expect(catalog(page).getByRole('status')).toContainText('없는 페이지입니다')
+    await page.getByRole('button', { name: '첫 페이지로' }).click()
+    await expect(cards(page)).toHaveCount(12)
+  })
+
+  test('조회 실패: 오류 안내 후 다시 시도하면 복구', async ({ page }) => {
+    // retry 1회까지 실패시켜 오류 화면을 띄운다
+    await mockSupabase(page, { failTimes: 2 })
+    await page.goto('/')
+
+    await expect(catalog(page).getByRole('alert')).toContainText('교재 목록을 불러오지 못했습니다')
+    await expectNoA11yViolations(page)
+
+    await page.getByRole('button', { name: '다시 시도' }).click()
+    await expect(cards(page)).toHaveCount(12)
+  })
+})
