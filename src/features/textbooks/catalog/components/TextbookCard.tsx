@@ -1,7 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { formatPrice, getPriceDisplay } from '../../lib/price'
+import { formatPrice } from '@/shared/lib/formatPrice'
+
+import { getPriceDisplay } from '../../lib/price'
 import { SALE_TYPE_LABEL, type Textbook } from '../../types'
 
 type TextbookCardProps = {

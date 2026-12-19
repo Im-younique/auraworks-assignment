@@ -4,9 +4,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 
-import { formatPrice, getPriceDisplay } from '../../lib/price'
+import { formatPrice } from '@/shared/lib/formatPrice'
+import QuantityStepper from '@/shared/ui/QuantityStepper'
+
+import { getPriceDisplay } from '../../lib/price'
 import { SALE_TYPE_LABEL, type TextbookDetail } from '../../types'
-import QuantityStepper from './QuantityStepper'
 
 type TextbookDetailViewProps = {
   textbook: TextbookDetail

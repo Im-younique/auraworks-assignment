@@ -2,18 +2,20 @@
 
 import { useState } from 'react'
 
-import { QUANTITY_MAX, QUANTITY_MIN, clampQuantity } from '../lib/quantity'
+import { QUANTITY_MAX, QUANTITY_MIN, clampQuantity } from '@/shared/lib/quantity'
 
 type QuantityStepperProps = {
   value: number
   onChange: (value: number) => void
+  // 접근 가능한 이름. 한 화면에 여러 개(장바구니)면 "교재명 수량"처럼 구분한다.
+  label?: string
 }
 
 const stepButtonClass =
   'flex size-10 items-center justify-center text-xl text-ink-strong disabled:cursor-not-allowed disabled:text-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary'
 
 // 범위(1~99)는 이 컴포넌트가 지킨다 — onChange로는 항상 보정된 값만 나간다.
-const QuantityStepper = ({ value, onChange }: QuantityStepperProps) => {
+const QuantityStepper = ({ value, onChange, label = '수량' }: QuantityStepperProps) => {
   // 입력 중인 글자는 따로 둔다. 값에 바로 묶으면 지우는 순간 1로 되돌아가 "1 지우고 5" → 15가 된다.
   const [draft, setDraft] = useState(String(value))
   const [syncedValue, setSyncedValue] = useState(value)
@@ -36,14 +38,14 @@ const QuantityStepper = ({ value, onChange }: QuantityStepperProps) => {
         className={stepButtonClass}
         onClick={() => onChange(clampQuantity(value - 1))}
         disabled={value <= QUANTITY_MIN}
-        aria-label="수량 줄이기"
+        aria-label={`${label} 줄이기`}
       >
         −
       </button>
       <input
         type="number"
         inputMode="numeric"
-        aria-label="수량"
+        aria-label={label}
         min={QUANTITY_MIN}
         max={QUANTITY_MAX}
         value={draft}
@@ -57,7 +59,7 @@ const QuantityStepper = ({ value, onChange }: QuantityStepperProps) => {
         className={stepButtonClass}
         onClick={() => onChange(clampQuantity(value + 1))}
         disabled={value >= QUANTITY_MAX}
-        aria-label="수량 늘리기"
+        aria-label={`${label} 늘리기`}
       >
         +
       </button>

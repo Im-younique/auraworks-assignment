@@ -1,7 +1,5 @@
 // 정가·판매가를 저장하고 할인율은 계산한다(docs/DECISIONS.md "가격").
 
-export const formatPrice = (won: number) => `${won.toLocaleString('ko-KR')}원`
-
 // 할인율(%)은 소수 첫째 자리에서 반올림한 정수. 할인이 없거나 판매가가 정가 이상이면 0.
 // 예) 76,000 → 64,800 = 14.7% → 15
 export const getDiscountRate = (price: number, salePrice: number | null) => {
