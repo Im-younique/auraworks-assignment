@@ -2,8 +2,37 @@
 
 Next.js + Supabase로 교재 목록을 **브라우저에서(CSR)** 불러와 보여 주는 스토어 페이지입니다.
 
-- 배포: https://auraworks-assignment-fawn.vercel.app
-- 저장소: https://github.com/Im-younique/auraworks-assignment
+**배포: https://auraworks-assignment-fawn.vercel.app**
+
+<img src="docs/images/catalog.webp" alt="스토어 목록 화면(1440px): 헤더, 히어로 배너, 검색·판매 유형 필터, 교재 카드 12개, 페이지네이션, 푸터" width="640" /> <img src="docs/images/mobile.webp" alt="스토어 목록 모바일 화면(390px)" width="195" />
+
+## 요구사항 → 구현
+
+| 요구사항                       | 구현                                                                                                              | 확인 위치                                                                                                                |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Next.js로 작업                 | Next.js 16(App Router) · React 19 · TypeScript · Tailwind CSS v4                                                  | `src/app/`                                                                                                               |
+| 화면에 보이는 부분 위주        | 시안(design.png) 한 장의 UI 전체를 1440px 기준으로 재현. 보이는 컨트롤(검색·판매 유형·페이지네이션)은 실제로 동작 | [화면 명세](docs/REQUIREMENTS.md)                                                                                        |
+| GitHub + Vercel 배포           | 공개 저장소, `main` 푸시 시 Vercel 프로덕션 자동 배포                                                             | 위 배포 URL                                                                                                              |
+| Supabase 더미 교재를 **CSR**로 | 클라이언트 컴포넌트에서 TanStack Query로 조회. 서버가 보내는 첫 HTML에는 교재 데이터가 없음                       | [`api/textbooks.ts`](src/features/textbooks/api/textbooks.ts), [CSR 확인 방법](#csr-확인-방법), [`supabase/`](supabase/) |
+| 확장 가능한 폴더 구조          | `app / features / shared` + 의존 방향을 **린트로 강제**                                                           | [폴더 구조](#폴더-구조)                                                                                                  |
+| AI 사용 가능                   | 사용 내역과 검증 방법 기록                                                                                        | [docs/AI_LOG.md](docs/AI_LOG.md)                                                                                         |
+
+### 범위와 한계
+
+- **동작하지 않는 것(시안에만 있는 모양)**: 헤더의 스토어 외 메뉴, 장바구니·알림·마이페이지 아이콘, 히어로 "1/5" 카운터(슬라이드 1장), "히든카이스 시리즈 보기"(목록으로 스크롤), 푸터 링크, 상세 화면의 장바구니·바로 구매.
+- **시안 밖에서 정한 것**: 로딩·오류·결과 없음·없는 페이지 화면, 반응형(4·3·2열), 1페이지뿐이면 페이지네이션 숨김, 할인율 계산 규칙 — 이유는 [docs/DECISIONS.md](docs/DECISIONS.md).
+- **후순위로 추가한 것**: 교재 상세(`/textbooks/[id]`, Figma AI 참고 시안). 카드를 누르면 이동합니다.
+- 색 대비: 시안의 회색 보조 글자(#979ca5 등)는 WCAG AA 대비 기준에 못 미치지만 시안을 따랐습니다(접근성 검사에서 대비 항목만 제외, 나머지 WCAG A·AA 통과).
+
+<details>
+<summary>교재 상세 화면</summary>
+
+<img src="docs/images/detail.webp" alt="교재 상세 화면: 표지, 판매 유형, 가격과 할인율, 수량, 총 상품 금액, 상품 정보" width="640" />
+
+</details>
+
+### 문서
+
 - 요구사항·화면 명세: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)
 - 선택과 이유: [docs/DECISIONS.md](docs/DECISIONS.md) · 코드 규칙: [docs/CONVENTIONS.md](docs/CONVENTIONS.md) · AI 사용 기록: [docs/AI_LOG.md](docs/AI_LOG.md)
 
@@ -37,12 +66,12 @@ npm run dev        # http://localhost:3000
 
 ### 스크립트
 
-| 명령                | 내용                                                                         |
-| ------------------- | ---------------------------------------------------------------------------- |
-| `npm run dev`       | 개발 서버                                                                    |
-| `npm run check`     | 타입 → 린트 → 포맷 확인 → 단위 테스트 → 빌드                                 |
-| `npm run test:e2e`  | E2E(Playwright, Supabase는 가짜 응답) — 목록·탭·검색·페이지·오류·접근성(axe) |
-| `npm run check:all` | `check` + E2E                                                                |
+| 명령                | 내용                                                                                  |
+| ------------------- | ------------------------------------------------------------------------------------- |
+| `npm run dev`       | 개발 서버                                                                             |
+| `npm run check`     | 타입 → 린트 → 포맷 확인 → 단위 테스트 → 빌드                                          |
+| `npm run test:e2e`  | E2E(Playwright, Supabase는 가짜 응답) — 목록·탭·검색·페이지·오류·상세·404·접근성(axe) |
+| `npm run check:all` | `check` + E2E                                                                         |
 
 커밋 때 lefthook이 포맷·린트·타입·관련 테스트·비밀 값·커밋 메시지 형식을 검사합니다.
 
