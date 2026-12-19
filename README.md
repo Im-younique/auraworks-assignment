@@ -2,7 +2,8 @@
 
 Next.js + Supabase로 교재 목록을 **브라우저에서(CSR)** 불러와 보여 주는 스토어 페이지입니다.
 
-- 배포: (Vercel URL)
+- 배포: https://auraworks-assignment-fawn.vercel.app
+- 저장소: https://github.com/Im-younique/auraworks-assignment
 - 요구사항·화면 명세: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)
 - 선택과 이유: [docs/DECISIONS.md](docs/DECISIONS.md) · 코드 규칙: [docs/CONVENTIONS.md](docs/CONVENTIONS.md) · AI 사용 기록: [docs/AI_LOG.md](docs/AI_LOG.md)
 
