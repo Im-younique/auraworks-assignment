@@ -10,7 +10,6 @@ type QuantityStepperProps = {
 const stepButtonClass =
   'flex size-10 items-center justify-center text-xl text-ink-strong disabled:cursor-not-allowed disabled:text-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary'
 
-// − [1] + : 버튼으로 1씩, 가운데 칸은 직접 입력도 가능
 const QuantityStepper = ({ value, onChange }: QuantityStepperProps) => {
   return (
     <div className="inline-flex items-center rounded-md border border-line">

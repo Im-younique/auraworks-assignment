@@ -2,7 +2,6 @@ import { PAGE_SIZE } from '../api/textbooks'
 import TextbookCardSkeleton from './TextbookCardSkeleton'
 import TextbookGrid from './TextbookGrid'
 
-// 첫 조회 중(그리고 서버가 보낸 첫 HTML)에서 보여 줄 카드 12개 자리
 const TextbookGridSkeleton = () => {
   return (
     <TextbookGrid isBusy>

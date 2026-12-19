@@ -32,10 +32,9 @@ const TextbookCard = ({ textbook, isPriority = false }: TextbookCardProps) => {
         )}
       </div>
 
-      {/* 스크린 리더는 "단품, 교재명, 가격" 순서로 읽는다 */}
       <p className="mt-1.5 leading-6 text-muted">{SALE_TYPE_LABEL[saleType]}</p>
       <h3 className="mt-0.5 leading-6 font-medium">
-        {/* 카드 전체를 누를 수 있게 링크 영역을 카드 크기로 넓힌다(after:inset-0). 링크 이름은 교재명 */}
+        {/* 링크 영역을 카드 크기로 넓혀(after:inset-0) 카드 전체를 누를 수 있게 */}
         <Link
           href={`/textbooks/${id}`}
           className="group-hover:underline after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-md focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-primary"

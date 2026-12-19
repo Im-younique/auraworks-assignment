@@ -27,7 +27,6 @@ export const toCatalogSearch = ({ keyword, saleType, page }: CatalogQuery) => {
   return search ? `?${search}` : ''
 }
 
-// 주소의 id 문자열 → 양의 정수, 아니면 null
 export const parseTextbookId = (value: unknown) => {
   if (typeof value !== 'string' || !/^\d+$/.test(value)) return null
   const id = Number(value)

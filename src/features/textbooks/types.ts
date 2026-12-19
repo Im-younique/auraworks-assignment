@@ -1,4 +1,3 @@
-// 판매 유형: DB 값과 화면 표기
 export const SALE_TYPES = ['pass', 'single'] as const
 export type SaleType = (typeof SALE_TYPES)[number]
 
@@ -10,7 +9,7 @@ export const SALE_TYPE_LABEL: Record<SaleType, string> = {
 export const isSaleType = (value: unknown): value is SaleType =>
   typeof value === 'string' && (SALE_TYPES as readonly string[]).includes(value)
 
-// 화면에서 쓰는 교재. DB 컬럼(snake_case)은 api/textbooks.ts에서 이 형태로 바꾼다.
+// DB 컬럼(snake_case)은 api/textbooks.ts에서 이 형태로 바꾼다.
 export type Textbook = {
   id: number
   title: string
@@ -20,14 +19,12 @@ export type Textbook = {
   coverImageUrl: string
 }
 
-// 상세 화면용 — 목록 필드 + 과목·부제·설명
 export type TextbookDetail = Textbook & {
   subject: string
   subtitle: string | null
   description: string | null
 }
 
-// 목록 조회 조건 — URL 쿼리(q·type·page)와 1:1
 export type CatalogQuery = {
   keyword: string
   saleType: SaleType | null

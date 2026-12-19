@@ -8,12 +8,10 @@ import { parseTextbookId } from '../lib/catalogParams'
 import CatalogMessage from './CatalogMessage'
 import TextbookDetailView from './TextbookDetailView'
 
-// 상태 안내·스켈레톤을 상세 본문과 같은 폭에 둔다
 const DetailShell = ({ children }: { children: ReactNode }) => (
   <div className="mx-auto max-w-content px-5 pt-10 md:px-10 xl:px-0">{children}</div>
 )
 
-// 상세: 주소의 id로 CSR 단건 조회 → 상태(로딩·오류·없음·정상)만 고른다.
 const TextbookDetail = () => {
   const params = useParams<{ id: string }>()
   const router = useRouter()

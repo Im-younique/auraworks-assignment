@@ -15,7 +15,6 @@ import TextbookCard from './TextbookCard'
 import TextbookGrid from './TextbookGrid'
 import TextbookGridSkeleton from './TextbookGridSkeleton'
 
-// 스토어 목록: 필터(검색·판매 유형) + 카드 그리드 + 페이지네이션.
 // 조건은 URL에, 데이터는 TanStack Query 캐시에 있다 — 이 컴포넌트는 둘을 이어 화면 상태만 고른다.
 const TextbookCatalog = () => {
   const { query, setKeyword, setSaleType, setPage, reset } = useCatalogParams()

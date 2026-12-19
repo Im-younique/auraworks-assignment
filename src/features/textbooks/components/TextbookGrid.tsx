@@ -5,7 +5,7 @@ type TextbookGridProps = {
   isBusy?: boolean
 }
 
-// 시안: 1280 폭에 250px 카드 4열(열 간격 ≈93), 행 간격 36. 좁은 화면은 3열·2열.
+// 시안: 1280 폭에 250px 카드 4열(열 간격 ≈93). 좁은 화면은 3열·2열.
 const TextbookGrid = ({ children, isBusy = false }: TextbookGridProps) => {
   return (
     <ul

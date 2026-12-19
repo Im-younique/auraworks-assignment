@@ -6,7 +6,6 @@ type CatalogMessageProps = {
   isAlert?: boolean
 }
 
-// 목록 대신 보여주는 안내(결과 없음·오류). 시안에 없는 상태라 직접 정의.
 const CatalogMessage = ({
   title,
   description,

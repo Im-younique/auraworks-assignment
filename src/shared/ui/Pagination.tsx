@@ -10,7 +10,6 @@ type PaginationProps = {
 const buttonClass =
   'flex size-10 items-center justify-center rounded-md border border-primary text-primary transition-colors hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent aria-[current=page]:bg-primary aria-[current=page]:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
-// 페이지가 1개 이하면 그리지 않는다.
 const Pagination = ({ page, totalPages, onChange }: PaginationProps) => {
   if (totalPages <= 1) return null
 

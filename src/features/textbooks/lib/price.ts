@@ -1,4 +1,4 @@
-// 가격 표시 규칙 — 정가·판매가를 저장하고 할인율은 계산한다(docs/DECISIONS.md "가격").
+// 정가·판매가를 저장하고 할인율은 계산한다(docs/DECISIONS.md "가격").
 
 export const formatPrice = (won: number) => `${won.toLocaleString('ko-KR')}원`
 
@@ -10,7 +10,7 @@ export const getDiscountRate = (price: number, salePrice: number | null) => {
   return Math.round(((price - salePrice) * 100) / price)
 }
 
-// 카드에 그릴 가격 정보. 할인율이 반올림해 0%면 할인 표시를 하지 않는다.
+// 할인율이 반올림해 0%면 할인 표시를 하지 않는다.
 export const getPriceDisplay = (price: number, salePrice: number | null) => {
   const discountRate = getDiscountRate(price, salePrice)
   if (discountRate === 0 || salePrice === null) {

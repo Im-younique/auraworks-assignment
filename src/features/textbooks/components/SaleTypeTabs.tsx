@@ -5,15 +5,13 @@ type SaleTypeTabsProps = {
   onChange: (saleType: SaleType | null) => void
 }
 
-// 시안 순서: 전체 | 패스 | 단품
 const OPTIONS: { value: SaleType | null; label: string }[] = [
   { value: null, label: '전체' },
   { value: 'pass', label: SALE_TYPE_LABEL.pass },
   { value: 'single', label: SALE_TYPE_LABEL.single },
 ]
 
-// 목록을 거르는 토글 버튼 묶음(aria-pressed). 탭 패널을 바꾸는 UI가 아니라서 role="tab"은 쓰지 않고,
-// fieldset+legend로 "판매 유형" 묶음임을 알린다.
+// 탭 패널을 바꾸는 UI가 아니라 목록을 거르는 토글이라 role="tab" 대신 aria-pressed + fieldset.
 const SaleTypeTabs = ({ value, onChange }: SaleTypeTabsProps) => {
   return (
     <fieldset className="flex shrink-0 items-center gap-3.5">

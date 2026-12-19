@@ -18,7 +18,7 @@ const SHIPPING_GUIDE = [
   { label: '교환·반품', text: '신청 전 스토어의 교환·반품 정책을 확인해 주세요.' },
 ] as const
 
-// 상세 화면(design2.png — 후순위 참고 시안). 장바구니·구매는 과제 범위 밖이라 버튼 모양만 둔다.
+// 장바구니·구매는 과제 범위 밖이라 버튼 모양만 둔다(aria-disabled).
 const TextbookDetailView = ({ textbook }: TextbookDetailViewProps) => {
   const { title, saleType, price, salePrice, coverImageUrl, subject, subtitle, description } =
     textbook
