@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+
+/*
+ * 디자인 토큰 — 값의 출처는 docs/REQUIREMENTS.md "화면 명세"(design.png 픽셀 측정, 1440px 기준).
+ * 화면 코드는 임의 값(text-[#..], w-[250px]) 대신 여기 이름만 쓴다.
+ */
+@theme {
+  --font-sans:
+    'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+  /* 색 */
+  --color-primary: #7f77dd; /* 로고·활성 메뉴·페이지네이션 */
+  --color-accent: #fa622f; /* 할인율 */
+  --color-hero-accent: #f2602a; /* 히어로 아이브로·특징·버튼 */
+  --color-hero-bg: #0a0a0b;
+  --color-hero-muted: #a9a9a9;
+  --color-hero-divider: #656365;
+  --color-ink: #000000;
+  --color-ink-strong: #1c1e21; /* 활성 탭 */
+  --color-muted: #979ca5; /* 판매 유형·비활성 메뉴·placeholder */
+  --color-subtle: #b2b6bd; /* 정가 취소선·푸터 */
+  --color-icon: #636873;
+  --color-line: #e9eaec; /* 카드 테두리 */
+  --color-line-input: #ced0d4; /* 검색창 테두리 */
+
+  /* 크기 */
+  --container-frame: 90rem; /* 시안 프레임 폭 1440 — 히어로 이미지 기준 */
+  --container-content: 80rem; /* 콘텐츠 폭 1280 */
+  --spacing-header: 6.25rem; /* 헤더 높이 100 */
+  --spacing-hero: 30.625rem; /* 히어로 높이 490 */
+  --spacing-card: 15.625rem; /* 카드 폭 250 */
+  --spacing-search: 15.625rem; /* 검색창 폭 250 */
+  --spacing-catalog-x: 5.8333rem; /* 카드 열 간격 ≈93 (1280 안에 250×4 양끝 정렬) */
+  --aspect-cover: 25 / 32; /* 카드 이미지 박스 250×320 */
+
+  /* 글자 */
+  --text-logo: 1.5rem; /* 24 */
+  --text-hero-title: 3.375rem; /* 54 */
+  --text-hero-title--line-height: 1;
+  --text-hero-subtitle: 2.625rem; /* 42 */
+  --text-hero-subtitle--line-height: 1;
+  --text-badge: 0.5625rem; /* 헤더 아이콘 배지 숫자 9px */
+  --tracking-eyebrow: 0.22em; /* 히어로 영문 아이브로 */
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+}
