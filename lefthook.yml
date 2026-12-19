@@ -1,0 +1,25 @@
+# 커밋 전 검사 (docs/CONVENTIONS.md 1. 자동 검사). 훅은 건너뛰지 않는다.
+pre-commit:
+  parallel: false
+  commands:
+    format:
+      glob: '*.{ts,tsx,js,mjs,json,css,md,yml,sql}'
+      run: npx prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    lint:
+      glob: '*.{ts,tsx,js,mjs}'
+      run: npx oxlint --deny-warnings {staged_files}
+    typecheck:
+      glob: '{*.ts,*.tsx,tsconfig*.json}'
+      run: npx tsc --noEmit
+    test:
+      glob: '*.{ts,tsx}'
+      run: npx vitest related --run --passWithNoTests {staged_files}
+    secrets:
+      run: sh scripts/check-secrets.sh
+
+# 커밋 메시지 형식: "type: 요약"
+commit-msg:
+  commands:
+    format:
+      run: sh scripts/check-commit-msg.sh {1}
